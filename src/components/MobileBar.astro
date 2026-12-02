@@ -1,0 +1,5 @@
+---
+import { contact } from '../data.js'
+const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent('Hi Twisma, I would like to talk about my business.')}`
+---
+<div data-mobile-bar aria-hidden="true" inert class="fixed inset-x-0 bottom-0 z-30 flex gap-2 bg-ivory/95 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_24px_rgba(43,16,48,.12)] transition-transform duration-300 md:hidden translate-y-full"><a class="flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full bg-[#1f7a4d] text-sm font-bold text-white" href={wa} target="_blank" rel="noreferrer">WhatsApp</a><a class="flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full border border-aubergine/40 text-sm font-bold text-aubergine" href={`tel:${contact.phoneHref}`}>Call</a><a class="flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full bg-aubergine text-sm font-bold text-ivory" href="#contact">Enquire</a></div>

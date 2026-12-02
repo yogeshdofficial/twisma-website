@@ -1,0 +1,135 @@
+---
+import { availability, glance } from "../data.js";
+import Arrow from "./Arrow.astro";
+import Button from "./Button.astro";
+import Eyebrow from "./Eyebrow.astro";
+---
+
+<section
+  id="top"
+  class="mx-auto grid min-h-[580px] max-w-7xl items-center gap-10 px-5 pb-14 pt-9 md:px-10 lg:grid-cols-[1.02fr_1fr] lg:gap-12 lg:pb-20 lg:pt-14 max-[767px]:flex max-[767px]:flex-col max-[767px]:items-stretch max-[767px]:gap-[34px] max-[767px]:px-5 max-[767px]:pb-[46px] max-[767px]:pt-9"
+>
+  <div class="relative z-10">
+    <Eyebrow class="rise" style="--d:0ms">
+      Brand / content / marketing
+    </Eyebrow>
+    <h1 class="mt-4 max-w-[760px] font-display text-[clamp(2.75rem,5.1vw,5.05rem)] font-bold leading-[.99] tracking-[-.045em] text-aubergine max-[767px]:max-w-[640px] max-[767px]:text-[clamp(2.55rem,10.8vw,4.2rem)] max-[767px]:tracking-[-.052em] max-[420px]:text-[clamp(2.35rem,10.2vw,2.8rem)]">
+      <span class="rise block" style="--d:100ms">
+        From building your brand to growing your business.
+      </span>
+      <span
+        class="rise mt-1 block font-normal italic tracking-[-.052em] text-[#74447d] max-[767px]:text-[.94em]"
+        style="--d:280ms"
+      >
+        We bring it all together.
+      </span>
+    </h1>
+    <p
+      class="rise mt-6 max-w-xl text-base leading-relaxed text-charcoal/85 sm:text-lg"
+      style="--d:430ms"
+    >
+      Strategy, branding, content and marketing — everything your business needs
+      to make its mark.
+    </p>
+    <ul
+      class="rise mt-6 flex max-w-xl flex-wrap gap-2"
+      style="--d:560ms"
+      aria-label="Twisma services"
+    >
+      {glance.map((g) => (
+        <li>
+          <a
+            href="#services"
+            class="inline-flex min-h-[34px] items-center rounded-full border border-aubergine/20 bg-white/55 px-[13px] py-[7px] text-[11px] font-bold text-aubergine transition hover:-translate-y-0.5 hover:border-aubergine hover:bg-aubergine hover:text-ivory max-[767px]:px-[11px] max-[767px]:text-[10px]"
+          >
+            {g}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div
+      class="rise mt-8 flex flex-col gap-3 min-[430px]:flex-row max-[429px]:[&>a]:w-full"
+      style="--d:680ms"
+    >
+      <Button href="#contact">
+        Let’s talk <Arrow />
+      </Button>
+      <Button href="#work" variant="outline">
+        Explore our work <Arrow />
+      </Button>
+    </div>
+    <p
+      class="rise mt-6 flex items-center gap-3 text-sm text-charcoal/70"
+      style="--d:810ms"
+    >
+      <span
+        aria-hidden="true"
+        class="pulse-dot h-2.5 w-2.5 rounded-full bg-[#8b4ec0]"
+      ></span>
+      {availability}. Based in Chennai, working anywhere.
+    </p>
+  </div>
+  <div
+    class="relative isolate mx-auto min-h-[clamp(350px,43vw,520px)] w-full max-w-[590px] max-[1023px]:max-w-[580px] max-[767px]:mt-0 max-[767px]:min-h-[clamp(310px,88vw,430px)] max-[767px]:max-w-[560px] max-[420px]:min-h-[305px]"
+    aria-label="Creative studio visual placeholder"
+  >
+    <div class="hero-art-board absolute inset-[7%_13%_12%_4%] flex flex-col justify-between overflow-hidden rounded-[22px_22px_8px_22px] border border-white/35 bg-[radial-gradient(ellipse_at_70%_30%,#8b5d91_0%,#54265f_34%,#29102f_76%)] p-[18px] text-white shadow-[0_28px_60px_rgba(43,16,48,.18)] [transform:rotate(-2deg)] max-[767px]:inset-[7%_15%_13%_3%] max-[767px]:rounded-[15px_15px_6px_15px] max-[767px]:p-3 max-[420px]:inset-[8%_18%_15%_1%] drop">
+      <div class="relative z-[1] flex justify-between gap-3 text-[9px] font-extrabold tracking-[.18em] max-[767px]:text-[7px] max-[767px]:tracking-[.12em]">
+        <span>TWISMA / CREATIVE STUDIO</span>
+        <span>01 — 05</span>
+      </div>
+      <div
+        class="absolute inset-[18%_10%_17%] max-[767px]:inset-[19%_7%_18%]"
+        aria-hidden="true"
+      >
+        <div class="hero-art-board__light"></div>
+        <div class="hero-art-board__camera">
+          <span class="camera-lens"></span>
+          <span class="camera-screen"></span>
+        </div>
+        <div class="hero-art-board__stand"></div>
+        <div class="hero-art-board__orb"></div>
+      </div>
+      <div class="relative z-[1] flex justify-between gap-3 text-[9px] font-extrabold tracking-[.18em] max-[767px]:text-[7px] max-[767px]:tracking-[.12em]">
+        <span>IDEAS, MADE VISIBLE.</span>
+        <span>STRATEGY · DESIGN · CONTENT</span>
+      </div>
+    </div>
+    <span
+      class="absolute left-0 top-[4%] z-[4] h-5 w-[94px] rotate-[-13deg] bg-[#c88cdb] opacity-[.88]"
+      aria-hidden="true"
+    ></span>
+    <span
+      class="absolute right-[17%] bottom-[9%] z-[4] h-5 w-[74px] rotate-[12deg] bg-[#f0c46c] opacity-[.88]"
+      aria-hidden="true"
+    ></span>
+    <div class="absolute right-0 top-[14%] z-[5] flex rotate-[5deg] flex-col gap-[3px] font-hand text-[clamp(18px,2vw,25px)] leading-[1.05] text-aubergine max-[767px]:right-[-1%] max-[767px]:top-[10%] max-[767px]:text-[clamp(15px,4.4vw,22px)] max-[420px]:right-[-2%] max-[420px]:text-[15px]">
+      <span>Strategy</span>
+      <span>Branding</span>
+      <span>Production</span>
+      <span>Marketing</span>
+      <em class="mt-1 text-[#8b4eb3]">& more</em>
+    </div>
+    <div class="absolute right-[5%] bottom-0 z-[6] w-[35%] rotate-[5deg] bg-[#fffdfa] p-[9px_9px_13px] shadow-[0_16px_30px_rgba(43,16,48,.18)] max-[767px]:right-[3%] max-[767px]:w-[37%] max-[767px]:p-[6px_6px_9px] max-[420px]:right-[1%] max-[420px]:w-[39%]">
+      <div
+        class="hero-polaroid__art relative h-[118px] overflow-hidden bg-[linear-gradient(130deg,#f2cf9d,#9b664d_55%,#4c3042)] max-[767px]:h-[clamp(82px,24vw,120px)]"
+        aria-hidden="true"
+      >
+        <span class="polaroid-bottle"></span>
+        <span class="polaroid-shadow"></span>
+      </div>
+      <p class="pt-2 text-center font-hand text-base text-aubergine max-[767px]:text-[13px]">
+        Good ideas deserve good design.
+      </p>
+    </div>
+    <div
+      class="absolute bottom-[12%] left-[-2%] z-[5] flex rotate-[-9deg] max-[767px]:bottom-[10%] max-[767px]:left-[-1%]"
+      aria-hidden="true"
+    >
+      <i class="h-[36px] w-[30px] border border-white/55 bg-[#3b1643] shadow-[0_5px_10px_rgba(43,16,48,.1)] max-[767px]:h-[30px] max-[767px]:w-[23px] max-[420px]:h-[25px] max-[420px]:w-[18px]"></i>
+      <i class="h-[36px] w-[30px] border border-white/55 bg-[#89529a] shadow-[0_5px_10px_rgba(43,16,48,.1)] max-[767px]:h-[30px] max-[767px]:w-[23px] max-[420px]:h-[25px] max-[420px]:w-[18px]"></i>
+      <i class="h-[36px] w-[30px] border border-white/55 bg-[#d3a5d8] shadow-[0_5px_10px_rgba(43,16,48,.1)] max-[767px]:h-[30px] max-[767px]:w-[23px] max-[420px]:h-[25px] max-[420px]:w-[18px]"></i>
+      <i class="h-[36px] w-[30px] border border-white/55 bg-[#f1bd82] shadow-[0_5px_10px_rgba(43,16,48,.1)] max-[767px]:h-[30px] max-[767px]:w-[23px] max-[420px]:h-[25px] max-[420px]:w-[18px]"></i>
+    </div>
+  </div>
+</section>

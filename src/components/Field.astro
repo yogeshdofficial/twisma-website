@@ -1,0 +1,5 @@
+---
+const { as: element = 'input', class: className = '', ...attributes } = Astro.props
+const classes = `min-h-12 w-full rounded-xl border border-white/25 bg-white/[.04] px-4 py-3.5 text-base text-ivory placeholder:text-lavender/65 transition-colors focus:border-lavender-bright focus:bg-white/[.08] focus:outline-none ${className}`.trim()
+---
+{element === 'textarea' ? <textarea class={classes} {...attributes}><slot /></textarea> : element === 'select' ? <select class={`${classes} [&>option]:text-charcoal`} {...attributes}><slot /></select> : <input class={classes} {...attributes} />}

@@ -1,0 +1,8 @@
+---
+const { tone = 'default', class: className = '', ...attributes } = Astro.props
+const tones = {
+  default: 'text-aubergine-soft',
+  light: 'text-lavender-bright',
+}
+---
+<p class={`text-[10px] font-bold uppercase tracking-[0.22em] sm:text-[11px] ${tones[tone] || tones.default} ${className}`} {...attributes}><slot /></p>
