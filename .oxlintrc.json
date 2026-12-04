@@ -1,13 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "typescript",
-    "unicorn",
-    "oxc"
-  ],
-  "jsPlugins": [
-    "eslint-plugin-astro"
-  ],
+  "plugins": ["typescript", "unicorn", "oxc"],
+  "jsPlugins": ["eslint-plugin-astro"],
   "categories": {
     "correctness": "error"
   },
@@ -17,5 +11,5 @@
   "env": {
     "builtin": true,
     "astro": true
-  },
+  }
 }
