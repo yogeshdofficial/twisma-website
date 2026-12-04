@@ -1,4 +1,12 @@
 ---
+interface Props {
+  href?: string;
+  variant?: "primary" | "outline" | "soft" | "inverse";
+  size?: "default" | "compact";
+  type?: "button" | "submit" | "reset";
+  class?: string;
+  [attribute: string]: unknown;
+}
 const {
   href,
   variant = "primary",
@@ -6,7 +14,7 @@ const {
   type = "button",
   class: className = "",
   ...attributes
-} = Astro.props;
+} = Astro.props as Props;
 
 const base =
   "inline-flex items-center justify-center gap-2 rounded-full font-bold transition-[background-color,color,transform,border-color] duration-200 active:scale-[.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a65bc0]";

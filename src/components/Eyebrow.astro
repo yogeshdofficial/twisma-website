@@ -1,5 +1,10 @@
 ---
-const { tone = "default", class: className = "", ...attributes } = Astro.props;
+interface Props {
+  tone?: "default" | "light";
+  class?: string;
+  [attribute: string]: unknown;
+}
+const { tone = "default", class: className = "", ...attributes } = Astro.props as Props;
 const tones = {
   default: "text-aubergine-soft",
   light: "text-lavender-bright",

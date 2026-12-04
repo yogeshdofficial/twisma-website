@@ -7,12 +7,12 @@ import About from "../components/About.astro";
 import Services from "../components/Services.astro";
 import Why from "../components/Why.astro";
 import Work from "../components/Work.astro";
-import Stories from "../components/Stories.astro";
 import Process from "../components/Process.astro";
+import Stories from "../components/Stories.astro";
 import Faq from "../components/Faq.astro";
 import Contact from "../components/Contact.astro";
 import MobileBar from "../components/MobileBar.astro";
-import { contact } from "../data.js";
+import { contact, stories } from "../data";
 const title = "Twisma — Brand, content and marketing under one roof";
 const description =
   "Twisma brings brand strategy, pricing, branding, photography, videography, advertising and marketing together for growing businesses.";
@@ -23,8 +23,8 @@ const social = Object.entries(contact.social).filter(([, href]) => href && href 
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <!-- <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" /> -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
     <meta name="generator" content={Astro.generator} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content={description} />
@@ -37,10 +37,6 @@ const social = Object.entries(contact.social).filter(([, href]) => href && href 
     />
     <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232b1030'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23e7dcee' font-family='Georgia' font-weight='700'>t</text></svg>"
-    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -52,12 +48,12 @@ const social = Object.entries(contact.social).filter(([, href]) => href && href 
     <Header />
     <main id="main">
       <Hero />
+      <Work />
       <Marquee />
       <About />
       <Services />
       <Why />
-      <Work />
-      <Stories />
+      {stories.length > 0 ? <Stories /> : null}
       <Process />
       <Faq />
       <Contact />
@@ -66,9 +62,10 @@ const social = Object.entries(contact.social).filter(([, href]) => href && href 
       <div class="mx-auto grid max-w-7xl grid-cols-2 items-center gap-[18px] px-5 py-[26px] sm:px-7 md:grid-cols-[.7fr_1.3fr] lg:grid-cols-[.8fr_1.25fr_1fr_auto] md:gap-[30px] md:px-10 md:py-[30px]">
         <a
           href="#top"
-          class="font-display text-[28px] font-extrabold tracking-[-.06em] md:text-[30px]"
+          class="inline-flex items-center gap-2.5 font-display text-[28px] font-extrabold tracking-[-.06em] md:text-[30px]"
+          aria-label="Twisma home"
         >
-          twisma<span class="text-[#a95dc0]">.</span>
+          <span>twisma<span class="text-[#a95dc0]">.</span></span>
         </a>
         <p class="col-span-2 row-start-2 max-w-[380px] text-[11px] leading-relaxed text-[#756b78] md:col-span-1 md:row-auto md:max-w-[280px]">
           One creative partner for your brand — from strategy and branding to content, campaigns and
@@ -87,9 +84,11 @@ const social = Object.entries(contact.social).filter(([, href]) => href && href 
           <a class="hover:text-[#a65bc0]" href="#work">
             Our work
           </a>
-          <a class="hover:text-[#a65bc0]" href="#stories">
-            Testimonials
-          </a>
+          {stories.length > 0 ? (
+            <a class="hover:text-[#a65bc0]" href="#stories">
+              Testimonials
+            </a>
+          ) : null}
           <a class="hover:text-[#a65bc0]" href="#process">
             Process
           </a>
@@ -123,7 +122,7 @@ const social = Object.entries(contact.social).filter(([, href]) => href && href 
     </footer>
     <MobileBar />
     <script>
-      import "../scripts/interactions.js";
+      import "../scripts/interactions.ts";
     </script>
   </body>
 </html>

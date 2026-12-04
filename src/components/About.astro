@@ -1,6 +1,5 @@
 ---
-import { images } from "../data.js";
-import Media from "./Media.astro";
+import StudioArtwork from "./StudioArtwork.astro";
 import Eyebrow from "./Eyebrow.astro";
 import Stroke from "./Stroke.astro";
 ---
@@ -11,7 +10,7 @@ import Stroke from "./Stroke.astro";
 >
   <div class="mx-auto grid max-w-7xl items-center gap-7 px-5 sm:px-7 md:px-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,.92fr)] lg:gap-[clamp(30px,5vw,75px)]">
     <div class="relative min-h-[260px] aspect-[1.25] overflow-hidden rounded-[15px] sm:min-h-[320px] sm:rounded-[20px_20px_20px_5px] lg:aspect-[1.3]">
-      <Media item={images.team} class="absolute inset-0" />
+      <StudioArtwork />
     </div>
     <div class="reveal max-w-[590px]">
       <Eyebrow>A little about Twisma</Eyebrow>

@@ -2,17 +2,18 @@
 import Arrow from "./Arrow.astro";
 import Button from "./Button.astro";
 import Eyebrow from "./Eyebrow.astro";
-const links = [
+import { stories } from "../data";
+const links: [string, string][] = [
   ["About", "#about"],
   ["Services", "#services"],
   ["Our work", "#work"],
-  ["Testimonials", "#stories"],
+  ...(stories.length > 0 ? [["Testimonials", "#stories"] as [string, string]] : []),
   ["Process", "#process"],
   ["FAQ", "#faq"],
 ];
 ---
 
-<header class="sticky top-0 z-40 backdrop-blur-[16px] border-b border-aubergine/10 bg-ivory/95 pt-[env(safe-area-inset-top)]">
+<header data-site-header class="sticky top-0 z-40 backdrop-blur-[16px] border-b border-aubergine/10 bg-ivory/95 pt-[env(safe-area-inset-top)]">
   <a
     href="#main"
     class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:rounded focus:bg-aubergine focus:px-3 focus:py-2 focus:text-ivory"
@@ -22,12 +23,14 @@ const links = [
   <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-2.5 md:px-10">
     <a
       href="#top"
-      class="font-display text-3xl font-bold tracking-tight text-aubergine"
+      class="inline-flex min-h-11 min-w-0 items-center text-aubergine"
       aria-label="Twisma home"
     >
-      twisma<span class="text-[#a95dc0]">.</span>
+      <span class="font-display text-[28px] font-bold tracking-[-.055em] sm:text-[30px]">
+        twisma<span class="text-[#a95dc0]">.</span>
+      </span>
     </a>
-    <nav aria-label="Main" class="hidden items-center gap-5 text-xs font-bold xl:flex 2xl:gap-7">
+    <nav aria-label="Main" class="hidden items-center gap-4 text-xs font-bold lg:flex xl:gap-5 2xl:gap-7">
       {links.map(([label, href]) => (
         <a
           href={href}
@@ -38,11 +41,11 @@ const links = [
       ))}
     </nav>
     <div class="flex items-center gap-2">
-      <Button href="#contact" size="compact">
+      <Button href="#contact" size="compact" class="hidden min-[360px]:inline-flex">
         Let’s talk <Arrow />
       </Button>
       <button
-        class="grid h-11 w-11 place-items-center rounded-full xl:hidden"
+        class="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-aubergine/10 bg-white/60 transition-colors hover:bg-lavender focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a65bc0] lg:hidden"
         type="button"
         data-menu-toggle
         aria-expanded="false"
@@ -66,28 +69,42 @@ const links = [
   <div
     data-scroll-progress
     aria-hidden="true"
-    class="absolute inset-x-0 bottom-[-1px] h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#a45bb8] via-[#e4a7bd] to-[#f1c56f] will-change-transform"
+    class="absolute inset-x-0 bottom-[-1px] h-[2px] origin-left bg-gradient-to-r from-[#a45bb8] via-[#e4a7bd] to-[#f1c56f] will-change-transform"
+    style="transform: scaleX(0)"
   ></div>
-  <nav
-    id="mobile-nav"
-    aria-label="Mobile"
-    class="fixed inset-x-0 bottom-0 top-[calc(58px+env(safe-area-inset-top))] z-30 flex flex-col bg-[radial-gradient(ellipse_at_100%_0%,#5c2a69,transparent_45%),linear-gradient(145deg,#211027,#35123e)] overflow-y-auto px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-6"
-    data-mobile-nav
-    hidden
-  >
-    <Eyebrow tone="light">Explore Twisma</Eyebrow>
-    {links.map(([label, href], index) => (
-      <a
-        href={href}
-        data-menu-link
-        style={`--d:${index * 45}ms`}
-        class="rise border-b border-white/15 py-4 font-display text-3xl text-ivory"
-      >
-        {label}
-      </a>
-    ))}
-    <Button href="#contact" variant="soft" class="mt-auto" data-menu-link>
-      Let’s talk <Arrow />
-    </Button>
-  </nav>
 </header>
+
+<!-- Keep the fixed menu outside the blurred sticky header. A backdrop-filter on an
+     ancestor can become the containing block for fixed descendants on mobile Safari. -->
+<nav
+  id="mobile-nav"
+  aria-label="Mobile navigation"
+  aria-hidden="true"
+  class="fixed inset-x-0 bottom-0 top-[calc(4rem_+_env(safe-area-inset-top))] z-[60] overflow-y-auto overscroll-contain bg-[radial-gradient(ellipse_at_100%_0%,#5c2a69,transparent_45%),linear-gradient(145deg,#211027,#35123e)] px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-6 text-ivory shadow-[0_24px_60px_rgba(22,7,28,.24)] lg:hidden"
+  data-mobile-nav
+  hidden
+  inert
+>
+  <div class="mx-auto flex min-h-full w-full max-w-xl flex-col">
+    <Eyebrow tone="light">Explore Twisma</Eyebrow>
+    <div class="mt-2 flex flex-col">
+      {links.map(([label, href], index) => (
+        <a
+          href={href}
+          data-menu-link
+          style={`--d:${index * 45}ms`}
+          class="rise flex min-h-[58px] items-center justify-between gap-4 border-b border-white/15 py-3 font-display text-[clamp(1.65rem,7vw,2.15rem)] leading-tight text-ivory transition-colors hover:text-[#e8c5f1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#f2d78a]"
+        >
+          <span>{label}</span>
+          <span aria-hidden="true" class="font-sans text-base text-[#d6b7e1]">↗</span>
+        </a>
+      ))}
+    </div>
+    <div class="mt-auto pt-7">
+      <p class="mb-3 max-w-sm text-sm leading-relaxed text-white/70">Have something in mind? Tell us what you’re building.</p>
+      <Button href="#contact" variant="soft" class="w-full" data-menu-link>
+        Let’s talk <Arrow />
+      </Button>
+    </div>
+  </div>
+</nav>

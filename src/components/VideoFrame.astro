@@ -1,54 +1,40 @@
 ---
-const { v, title = "Client story" } = Astro.props;
+import type { StoryVideo } from "../types";
+
+interface Props {
+  v?: StoryVideo;
+  title?: string;
+}
+
+const { v, title = "Client story" } = Astro.props as Props;
 const portrait = v?.ratio === "portrait";
-const ratio = portrait ? "9 / 16" : "16 / 9";
+const provider = v?.mediaType ?? (v?.instagramUrl ? "instagram" : v?.src ? "video" : "instagram");
+const url = v?.instagramUrl ?? v?.mediaUrl ?? v?.src ?? "";
+const playable = Boolean(url);
 ---
 
-<figure class={`w-full min-w-0 ${portrait ? "max-w-full" : "max-[1023px]:col-start-1"}`}>
-  <div
-    class="relative isolate w-full overflow-hidden rounded-[15px] bg-aubergine-deep shadow-[0_14px_30px_rgba(43,16,48,.17)]"
-    style={`aspect-ratio:${ratio};${portrait ? "max-height:min(58svh,460px);" : ""}`}
-  >
-    {v?.src ? (
-      <video
-        class="absolute inset-0 h-full w-full object-contain"
-        controls
-        playsinline
-        preload="none"
-        poster={v.poster || undefined}
-        aria-label={`${title}: ${v.caption}`}
-      >
-        <source src={v.src} />
-        Your browser can’t play this video.
-      </video>
-    ) : (
-      <div
-        class={`absolute inset-0 flex flex-col items-center justify-center overflow-hidden p-4 text-center text-white before:absolute before:inset-0 before:bg-[repeating-linear-gradient(135deg,transparent_0_18px,rgba(255,255,255,.2)_19px,transparent_20px_38px)] before:opacity-[.17] ${portrait ? "bg-[radial-gradient(ellipse_at_72%_18%,#9b69a3_0%,#63306d_28%,#311339_72%,#1e0924_100%)]" : "bg-[radial-gradient(ellipse_at_82%_20%,#d59b88_0%,#70406f_37%,#2b1030_78%)]"}`}
-      >
-        <span class="absolute inset-x-[13px] top-[13px] z-[2] flex justify-between gap-2 text-[8px] font-extrabold tracking-[.17em] text-white/80">
-          {portrait ? "PORTRAIT FILM" : "WIDE FILM"}{" "}
-          <b class="rounded bg-white/15 px-1.5 py-1 text-[9px]">{portrait ? "9:16" : "16:9"}</b>
-        </span>
-        <span
-          class="absolute aspect-square w-[70%] rounded-full border border-white/20 shadow-[0_0_0_22px_rgba(255,255,255,.035),0_0_0_46px_rgba(255,255,255,.025)]"
-          aria-hidden="true"
-        ></span>
-        <span
-          class="relative z-[2] grid h-[58px] w-[58px] place-items-center rounded-full bg-[#fff9f3] pl-1 text-aubergine shadow-[0_8px_25px_rgba(0,0,0,.2)]"
-          aria-hidden="true"
-        >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M8 5v14l11-7z" />
-          </svg>
-        </span>
-        <span class="relative z-[2] mt-[18px] max-w-[200px] font-display text-base italic text-white/90">
-          {v?.caption || "Client story placeholder"}
-        </span>
-        <span class="absolute bottom-3 left-[13px] text-[8px] tracking-[.15em] text-white/60">
-          CLIENT PROOF / TWISMA
-        </span>
-      </div>
-    )}
-  </div>
-  <figcaption class="mt-2 text-[10px] leading-[1.4] text-aubergine/65">{v?.caption}</figcaption>
-</figure>
+{playable ? (
+  <figure class="w-full min-w-0">
+    <button
+      type="button"
+      data-open-media
+      data-media-provider={provider}
+      data-media-url={url}
+      data-media-title={title}
+      data-media-source={v?.sourceUrl ?? v?.instagramUrl ?? url}
+      class:list={[
+        "group/frame relative grid w-full place-items-center overflow-hidden rounded-[15px] border border-aubergine/10 bg-[radial-gradient(ellipse_at_72%_18%,#b58abf_0%,transparent_34%),linear-gradient(145deg,#4b2554,#2b1030_64%,#1f0b24)] shadow-[0_14px_30px_rgba(43,16,48,.10)]",
+        portrait ? "mx-auto aspect-[9/16] max-h-[min(58svh,460px)] max-w-[245px]" : "aspect-video",
+      ]}
+      aria-label={`Play ${title}`}
+    >
+      {v?.poster ? <img src={v.poster} alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" /> : null}
+      <span class="absolute inset-0 bg-[#1c0b22]/10 transition-colors group-hover/frame:bg-[#1c0b22]/25" aria-hidden="true"></span>
+      <span class="relative z-[1] grid h-14 w-14 place-items-center rounded-full border border-white/80 bg-white/90 pl-1 text-lg text-aubergine shadow-xl transition-transform group-hover/frame:scale-110" aria-hidden="true">▶</span>
+      <span class="absolute bottom-3 left-3 rounded-full border border-white/30 bg-[#1b1021]/40 px-3 py-1.5 text-[10px] font-bold text-white backdrop-blur-sm">
+        {portrait ? "Portrait video" : "Watch story"}
+      </span>
+    </button>
+    {v?.caption ? <figcaption class="mt-2 text-[10px] leading-[1.4] text-aubergine/65">{v.caption}</figcaption> : null}
+  </figure>
+) : null}

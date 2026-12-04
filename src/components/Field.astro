@@ -1,5 +1,17 @@
 ---
-const { as: element = "input", class: className = "", ...attributes } = Astro.props;
+interface Props {
+  as?: "input" | "select" | "textarea";
+  class?: string;
+  id?: string;
+  name?: string;
+  type?: string;
+  placeholder?: string;
+  autocomplete?: string;
+  required?: boolean;
+  rows?: number;
+  [attribute: string]: unknown;
+}
+const { as: element = "input", class: className = "", ...attributes } = Astro.props as Props;
 const classes =
   `min-h-12 w-full rounded-xl border border-white/25 bg-white/[.04] px-4 py-3.5 text-base text-ivory placeholder:text-lavender/65 transition-colors focus:border-lavender-bright focus:bg-white/[.08] focus:outline-none ${className}`.trim();
 ---

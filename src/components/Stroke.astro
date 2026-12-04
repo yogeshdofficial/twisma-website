@@ -1,5 +1,9 @@
 ---
-const { class: className = "", color = "#8a4a9a" } = Astro.props;
+interface Props {
+  class?: string;
+  color?: string;
+}
+const { class: className = "", color = "#8a4a9a" } = Astro.props as Props;
 ---
 
 <svg

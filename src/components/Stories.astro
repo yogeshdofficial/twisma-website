@@ -1,201 +1,75 @@
 ---
-import { stories } from "../data.js";
+import { Image } from "astro:assets";
+import { stories } from "../data";
 import Arrow from "./Arrow.astro";
 import VideoFrame from "./VideoFrame.astro";
-import Button from "./Button.astro";
 import Eyebrow from "./Eyebrow.astro";
+import Button from "./Button.astro";
+
+const visibleStories = stories.filter((story) =>
+  Boolean(
+    story.quote?.trim() ||
+    story.body?.trim() ||
+    story.videos.some((video) => video.src || video.instagramUrl || video.mediaUrl),
+  ),
+);
 const firstVisible = 0;
 ---
 
-<section
-  id="stories"
-  aria-labelledby="stories-h"
-  class="overflow-hidden bg-[linear-gradient(115deg,#f2eaf6_0%,#f7edf1_50%,#eee1f5_100%)]"
->
-  <div class="mx-auto max-w-7xl px-5 py-14 sm:px-7 sm:py-16 md:px-10 md:py-20 lg:py-24">
-    <div class="reveal flex items-end justify-between gap-9 max-[767px]:grid max-[767px]:gap-3">
-      <div>
-        <Eyebrow>Client stories / proof</Eyebrow>
-        <h2
-          id="stories-h"
-          class="mt-3 font-display text-4xl font-bold leading-[1.02] text-aubergine sm:text-5xl lg:text-6xl"
-        >
-          Real businesses.
-          <br />
-          <em class="font-normal">Real results.</em>
-        </h2>
+{visibleStories.length > 0 ? (
+  <section id="stories" aria-labelledby="stories-h" class="overflow-hidden bg-[linear-gradient(115deg,#f2eaf6_0%,#f7edf1_50%,#eee1f5_100%)]">
+    <div class="mx-auto max-w-7xl px-5 py-14 sm:px-7 sm:py-16 md:px-10 md:py-20 lg:py-24">
+      <div class="reveal flex items-end justify-between gap-9 max-[767px]:grid max-[767px]:gap-3">
+        <div>
+          <Eyebrow>Client stories / proof</Eyebrow>
+          <h2 id="stories-h" class="mt-3 font-display text-4xl font-bold leading-[1.02] text-aubergine sm:text-5xl lg:text-6xl">
+            Real businesses.<br /><em class="font-normal">Real voices.</em>
+          </h2>
+        </div>
+        <p class="max-w-md text-base leading-relaxed text-charcoal/75 sm:text-lg">
+          The work matters. So do the people behind it.
+        </p>
       </div>
-      <p class="max-w-md text-base leading-relaxed text-charcoal/75 sm:text-lg">
-        The strongest introduction is a client telling their own story. This space is designed for
-        real voices, honest feedback and the work behind it.
-      </p>
-    </div>
-    <div
-      class="mt-8 flex gap-2.5 overflow-x-auto pb-2 [scrollbar-color:#c7a8d4_transparent]"
-      role="tablist"
-      aria-label="Testimonial categories"
-    >
-      {stories.map((item, index) => (
-        <button
-          type="button"
-          id={`story-tab-${index}`}
-          data-story-tab={index}
-          role="tab"
-          aria-selected={index === firstVisible ? "true" : "false"}
-          aria-controls={`story-panel-${index}`}
-          tabindex={index === firstVisible ? "0" : "-1"}
-          class="inline-flex min-h-[46px] shrink-0 items-center gap-2.5 rounded-full border border-aubergine/20 bg-white/55 px-4 py-2 pl-[9px] text-xs font-bold text-aubergine transition hover:-translate-y-0.5 hover:border-aubergine aria-selected:border-aubergine aria-selected:bg-aubergine aria-selected:text-white aria-selected:shadow-[0_8px_20px_rgba(43,16,48,.12)]"
-        >
-          <span class="grid h-7 w-7 place-items-center rounded-full bg-lavender text-[10px] text-aubergine">
-            0{index + 1}
-          </span>
-          <span>{item.tab}</span>
-        </button>
-      ))}
-    </div>
-    {stories.map((story, index) => {
-      const portrait = story.videos.find((v) => v.ratio === "portrait");
-      const landscape = story.videos.find((v) => v.ratio === "landscape");
-      const hasQuote = Boolean(story.quote?.trim());
-      return (
-        <div
-          id={`story-panel-${index}`}
-          data-story-panel={index}
-          role="tabpanel"
-          aria-labelledby={`story-tab-${index}`}
-          class="mt-6 grid min-w-0 grid-cols-[minmax(175px,.68fr)_minmax(220px,1fr)_minmax(280px,1.2fr)] items-center gap-[clamp(18px,2.6vw,38px)] rounded-3xl border border-aubergine/10 bg-white/60 p-[clamp(16px,2.5vw,30px)] shadow-[0_18px_44px_rgba(74,29,82,.06)] max-[1023px]:grid-cols-[minmax(150px,.65fr)_minmax(0,1fr)] max-[767px]:mt-[15px] max-[767px]:grid-cols-1 max-[767px]:gap-5 max-[767px]:rounded-[18px] max-[767px]:p-[15px]"
-          hidden={index !== firstVisible}
-        >
-          <div class="mx-auto w-full max-w-[230px] max-[767px]:w-[min(60%,220px)]">
-            <VideoFrame v={portrait} title={story.tab} />
+
+      {visibleStories.length > 1 ? (
+        <div class="mt-8 flex gap-2.5 overflow-x-auto pb-2" role="tablist" aria-label="Client stories">
+          {visibleStories.map((item, index) => (
+            <button type="button" id={`story-tab-${index}`} data-story-tab={index} role="tab" aria-selected={index === firstVisible ? "true" : "false"} aria-controls={`story-panel-${index}`} tabindex={index === firstVisible ? "0" : "-1"} class="inline-flex min-h-[44px] shrink-0 items-center gap-2.5 rounded-full border border-aubergine/20 bg-white/60 px-4 py-2 text-xs font-bold text-aubergine transition aria-selected:border-aubergine aria-selected:bg-aubergine aria-selected:text-white">
+              <span class="font-display text-base italic">0{index + 1}</span>
+              <span>{item.tab}</span>
+            </button>
+          ))}
+        </div>
+      ) : null}
+
+      {visibleStories.map((story, index) => (
+        <article id={`story-panel-${index}`} data-story-panel={index} role={visibleStories.length > 1 ? "tabpanel" : undefined} aria-labelledby={visibleStories.length > 1 ? `story-tab-${index}` : undefined} class="mt-7 grid min-w-0 gap-6 rounded-[20px] border border-aubergine/10 bg-white/70 p-4 shadow-[0_18px_44px_rgba(74,29,82,.06)] sm:p-6 lg:grid-cols-[.82fr_1.18fr] lg:gap-9" hidden={index !== firstVisible}>
+          <div class="min-w-0 self-center">
+            {story.logo ? <Image src={story.logo} alt={`${story.company ?? story.name ?? story.tab} logo`} class="mb-5 max-h-12 max-w-[150px] object-contain object-left" loading="lazy" /> : null}
+            {story.company ? <p class="text-xs font-bold text-[#8b5597]">{story.company}</p> : null}
+            {story.quote ? <blockquote class="mt-3 font-display text-2xl font-semibold leading-[1.12] tracking-[-.025em] text-aubergine sm:text-3xl">“{story.quote}”</blockquote> : null}
+            {story.body ? <p class="mt-4 max-w-xl text-sm leading-relaxed text-charcoal/75">{story.body}</p> : null}
+            {story.name ? <p class="mt-5 font-bold text-aubergine">{story.name}{story.role ? <span class="font-normal text-charcoal/65">, {story.role}</span> : null}</p> : null}
+            {story.services ? <p class="mt-3 border-l-2 border-[#d8b6e2] pl-3 text-xs leading-relaxed text-[#655b69]">{story.services}</p> : null}
           </div>
-          <article class="min-w-0 px-0.5">
-            <div class="flex items-center gap-[11px] font-display text-[17px] italic text-aubergine">
-              {story.logo ? (
-                <img
-                  class="max-h-9 max-w-[74px] object-contain"
-                  src={story.logo}
-                  alt={`${story.company || "Client"} logo`}
-                  loading="lazy"
-                />
-              ) : (
-                <span class="grid h-[42px] w-[42px] place-items-center rounded-full border border-dashed border-aubergine/35 bg-white text-[8px] font-extrabold not-italic tracking-[.1em] text-[#8a6e91]">
-                  LOGO
-                </span>
-              )}
-              <span>{story.company || "Client / brand name"}</span>
-            </div>
-            <Eyebrow class="mt-7">{story.focus}</Eyebrow>
-            {hasQuote ? (
-              <blockquote class="mt-3 font-display text-2xl font-semibold leading-tight text-aubergine sm:text-3xl max-[767px]:text-[25px]">
-                “{story.quote}”
-              </blockquote>
-            ) : (
-              <div class="relative mt-3 rounded-r-[14px] border-l-[3px] border-[#a75bc1] bg-white/70 px-[18px] pb-[18px] pl-[22px] pt-[18px]">
-                <span class="absolute -top-1 left-3 font-display text-[58px] leading-none text-[#bc8acb]/45">
-                  “
-                </span>
-                <p class="relative pt-3.5 font-display text-[clamp(21px,2vw,29px)] font-semibold italic leading-[1.08] text-aubergine">
-                  Add the client’s approved words here.
-                </p>
-                <small class="mt-[9px] block text-[10px] text-[#806c83]">
-                  A real quote, in their own voice.
-                </small>
-              </div>
-            )}
-            <p class="mt-5 text-sm leading-relaxed text-charcoal/70 sm:text-base">
-              {story.body ||
-                "A short note about their experience, the challenge they brought to Twisma and what the collaboration helped them create."}
-            </p>
-            <div class="mt-[22px] flex items-center gap-[11px]">
-              {story.photo ? (
-                <img
-                  class="grid h-[42px] w-[42px] place-items-center rounded-full bg-gradient-to-br from-[#f2c4a8] to-[#c59bcb] object-cover"
-                  src={story.photo}
-                  alt={story.name || "Client"}
-                  loading="lazy"
-                />
-              ) : (
-                <span class="grid h-[42px] w-[42px] place-items-center rounded-full bg-gradient-to-br from-[#f2c4a8] to-[#c59bcb] font-extrabold text-aubergine">
-                  {story.name ? story.name.charAt(0).toUpperCase() : "✳"}
-                </span>
-              )}
-              <span>
-                <strong class="block text-xs text-aubergine">{story.name || "Client name"}</strong>
-                <small class="mt-[3px] block text-[10px] text-[#766c79]">
-                  {story.role || "Founder / role"}
-                  {story.company ? ` · ${story.company}` : ""}
-                </small>
-              </span>
-            </div>
-            <p class="mt-[18px] flex flex-col gap-1 border-l-2 border-[#d8b6e2] pl-3 text-[11px] leading-[1.5] text-[#655b69]">
-              <b class="text-aubergine">What we worked on</b>
-              {story.services}
-            </p>
-          </article>
-          <div class="min-w-0 max-[1023px]:col-span-full max-[1023px]:grid max-[1023px]:grid-cols-[1.5fr_1fr] max-[1023px]:items-start max-[1023px]:gap-4 max-[767px]:col-auto max-[767px]:block">
-            <VideoFrame v={landscape} title={story.tab} />
-            <div class="mt-[13px] flex items-center gap-2 text-[10px] font-bold text-[#746779]">
-              <span class="h-[7px] w-[7px] rounded-full bg-[#9e64b2]"></span>
-              <span>Proof beyond the pitch</span>
-              <span class="h-px flex-1 bg-aubergine/15"></span>
-            </div>
-            <div
-              class="mt-3 grid grid-cols-3 gap-2 max-[1023px]:col-start-2 max-[1023px]:row-start-1 max-[1023px]:mt-0 max-[1023px]:grid-cols-1 max-[1023px]:self-stretch max-[767px]:mt-2.5 max-[767px]:grid-cols-3"
-              aria-label="Additional client media placeholders"
-            >
-              <div class="relative isolate grid min-h-[78px] place-items-end overflow-hidden rounded-lg bg-[linear-gradient(135deg,#8b6b8c,#3a1b43)] p-2 text-white before:absolute before:inset-0 before:bg-[radial-gradient(circle_at_20%_15%,rgba(255,255,255,.3),transparent_50%)]">
-                <span class="relative z-[1] text-[7px] font-extrabold tracking-[.1em]">
-                  BEHIND THE SCENES
-                </span>
-              </div>
-              <div class="relative isolate grid min-h-[78px] place-items-end overflow-hidden rounded-lg bg-[linear-gradient(135deg,#d9ad72,#895b3e)] p-2 text-white before:absolute before:inset-0 before:bg-[radial-gradient(circle_at_20%_15%,rgba(255,255,255,.3),transparent_50%)]">
-                <span class="relative z-[1] text-[7px] font-extrabold tracking-[.1em]">
-                  PROJECT DETAILS
-                </span>
-              </div>
-              <div class="relative isolate grid min-h-[78px] place-items-end overflow-hidden rounded-lg bg-[linear-gradient(135deg,#9b73b5,#29102f)] p-2 text-white before:absolute before:inset-0 before:bg-[radial-gradient(circle_at_20%_15%,rgba(255,255,255,.3),transparent_50%)]">
-                <span class="relative z-[1] text-[7px] font-extrabold tracking-[.1em]">
-                  THE FINISHED WORK
-                </span>
-              </div>
-            </div>
+          <div class="grid min-w-0 grid-cols-1 items-start gap-4 sm:grid-cols-2">
+            {story.videos.filter((video) => video.src || video.instagramUrl || video.mediaUrl).map((video, videoIndex) => (
+              <VideoFrame v={video} title={`${story.tab} video ${videoIndex + 1}`} />
+            ))}
+          </div>
+        </article>
+      ))}
+
+      {visibleStories.length > 1 ? (
+        <div class="mt-6 flex items-center justify-between gap-4 border-t border-aubergine/15 pt-5">
+          <p class="font-display text-lg italic text-aubergine sm:text-xl">Have a story worth sharing? Let’s make it visible.</p>
+          <div class="flex shrink-0 items-center gap-2">
+            <button type="button" class="grid h-10 w-10 place-items-center rounded-full border border-aubergine/25 text-aubergine transition hover:bg-white" data-story-prev aria-label="Previous story"><span class="rotate-[135deg]"><Arrow /></span></button>
+            <button type="button" class="grid h-10 w-10 place-items-center rounded-full bg-aubergine text-white transition hover:bg-aubergine-mid" data-story-next aria-label="Next story"><span class="-rotate-45"><Arrow /></span></button>
+            <Button href="#contact" class="ml-1 hidden sm:inline-flex">Start a conversation <Arrow /></Button>
           </div>
         </div>
-      );
-    })}
-    <div class="mt-7 flex items-center justify-between gap-5 border-t border-aubergine/15 pt-[22px] max-[767px]:mt-[22px] max-[767px]:flex-col max-[767px]:items-start max-[767px]:gap-3.5">
-      <p class="font-display text-xl italic text-aubergine sm:text-2xl">
-        Have a story worth sharing? Let’s make it visible.
-      </p>
-      <div class="flex items-center gap-2 max-[767px]:w-full max-[767px]:flex-wrap">
-        <button
-          type="button"
-          class="grid h-[42px] w-[42px] place-items-center rounded-full border border-aubergine/25 text-aubergine transition hover:-translate-y-0.5 hover:bg-white"
-          data-story-prev
-          aria-label="Previous story"
-        >
-          <span class="rotate-[135deg]">
-            <Arrow />
-          </span>
-        </button>
-        <button
-          type="button"
-          class="grid h-[42px] w-[42px] place-items-center rounded-full bg-aubergine text-white transition hover:-translate-y-0.5 hover:bg-aubergine-mid"
-          data-story-next
-          aria-label="Next story"
-        >
-          <span class="-rotate-45">
-            <Arrow />
-          </span>
-        </button>
-        <Button
-          href="#contact"
-          class="ml-2 max-[767px]:ml-auto max-[767px]:min-w-[140px] max-[767px]:flex-1 max-[767px]:px-[14px]"
-        >
-          Start a conversation <Arrow />
-        </Button>
-      </div>
+      ) : null}
     </div>
-  </div>
-</section>
+  </section>
+) : null}
