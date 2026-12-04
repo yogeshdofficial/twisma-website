@@ -16,9 +16,7 @@ import { contact } from "../data.js";
 const title = "Twisma — Brand, content and marketing under one roof";
 const description =
   "Twisma brings brand strategy, pricing, branding, photography, videography, advertising and marketing together for growing businesses.";
-const social = Object.entries(contact.social).filter(
-  ([, href]) => href && href !== "#",
-);
+const social = Object.entries(contact.social).filter(([, href]) => href && href !== "#");
 ---
 
 <!doctype html>
@@ -28,10 +26,7 @@ const social = Object.entries(contact.social).filter(
     <!-- <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" /> -->
     <meta name="generator" content={Astro.generator} />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#2b1030" />
     <meta property="og:type" content="website" />
@@ -76,8 +71,8 @@ const social = Object.entries(contact.social).filter(
           twisma<span class="text-[#a95dc0]">.</span>
         </a>
         <p class="col-span-2 row-start-2 max-w-[380px] text-[11px] leading-relaxed text-[#756b78] md:col-span-1 md:row-auto md:max-w-[280px]">
-          One creative partner for your brand — from strategy and branding to
-          content, campaigns and growth.
+          One creative partner for your brand — from strategy and branding to content, campaigns and
+          growth.
         </p>
         <nav
           class="col-span-2 row-start-3 flex flex-wrap gap-x-[18px] gap-y-[13px] text-[10px] font-bold text-[#5a4b60] md:col-span-1 md:row-auto md:gap-x-4 md:gap-y-2.5"

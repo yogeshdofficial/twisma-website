@@ -1,27 +1,93 @@
 ---
-import Arrow from './Arrow.astro'
-import Button from './Button.astro'
-import Eyebrow from './Eyebrow.astro'
-const links = [['About', '#about'], ['Services', '#services'], ['Our work', '#work'], ['Testimonials', '#stories'], ['Process', '#process'], ['FAQ', '#faq']]
+import Arrow from "./Arrow.astro";
+import Button from "./Button.astro";
+import Eyebrow from "./Eyebrow.astro";
+const links = [
+  ["About", "#about"],
+  ["Services", "#services"],
+  ["Our work", "#work"],
+  ["Testimonials", "#stories"],
+  ["Process", "#process"],
+  ["FAQ", "#faq"],
+];
 ---
+
 <header class="sticky top-0 z-40 backdrop-blur-[16px] border-b border-aubergine/10 bg-ivory/95 pt-[env(safe-area-inset-top)]">
-  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:rounded focus:bg-aubergine focus:px-3 focus:py-2 focus:text-ivory">Skip to content</a>
+  <a
+    href="#main"
+    class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:rounded focus:bg-aubergine focus:px-3 focus:py-2 focus:text-ivory"
+  >
+    Skip to content
+  </a>
   <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-2.5 md:px-10">
-    <a href="#top" class="font-display text-3xl font-bold tracking-tight text-aubergine" aria-label="Twisma home">twisma<span class="text-[#a95dc0]">.</span></a>
+    <a
+      href="#top"
+      class="font-display text-3xl font-bold tracking-tight text-aubergine"
+      aria-label="Twisma home"
+    >
+      twisma<span class="text-[#a95dc0]">.</span>
+    </a>
     <nav aria-label="Main" class="hidden items-center gap-5 text-xs font-bold xl:flex 2xl:gap-7">
-      {links.map(([label, href]) => <a href={href} class="group relative py-2 transition-colors hover:text-aubergine-soft after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-gradient-to-r after:from-[#a95dc0] after:to-[#e9ad8d] after:transition-transform hover:after:scale-x-100">{label}</a>)}
+      {links.map(([label, href]) => (
+        <a
+          href={href}
+          class="group relative py-2 transition-colors hover:text-aubergine-soft after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-gradient-to-r after:from-[#a95dc0] after:to-[#e9ad8d] after:transition-transform hover:after:scale-x-100"
+        >
+          {label}
+        </a>
+      ))}
     </nav>
     <div class="flex items-center gap-2">
-      <Button href="#contact" size="compact">Let’s talk <Arrow /></Button>
-      <button class="grid h-11 w-11 place-items-center rounded-full xl:hidden" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
-        <svg width="24" height="24" viewBox="0 0 24 24" stroke="#2b1030" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path data-menu-icon d="M4 8h16M4 16h16" /></svg>
+      <Button href="#contact" size="compact">
+        Let’s talk <Arrow />
+      </Button>
+      <button
+        class="grid h-11 w-11 place-items-center rounded-full xl:hidden"
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Open menu"
+      >
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          stroke="#2b1030"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path data-menu-icon d="M4 8h16M4 16h16" />
+        </svg>
       </button>
     </div>
   </div>
-  <div data-scroll-progress aria-hidden="true" class="absolute inset-x-0 bottom-[-1px] h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#a45bb8] via-[#e4a7bd] to-[#f1c56f] will-change-transform"></div>
-  <nav id="mobile-nav" aria-label="Mobile" class="fixed inset-x-0 bottom-0 top-[calc(58px+env(safe-area-inset-top))] z-30 flex flex-col bg-[radial-gradient(ellipse_at_100%_0%,#5c2a69,transparent_45%),linear-gradient(145deg,#211027,#35123e)] overflow-y-auto px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-6" data-mobile-nav hidden>
+  <div
+    data-scroll-progress
+    aria-hidden="true"
+    class="absolute inset-x-0 bottom-[-1px] h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#a45bb8] via-[#e4a7bd] to-[#f1c56f] will-change-transform"
+  ></div>
+  <nav
+    id="mobile-nav"
+    aria-label="Mobile"
+    class="fixed inset-x-0 bottom-0 top-[calc(58px+env(safe-area-inset-top))] z-30 flex flex-col bg-[radial-gradient(ellipse_at_100%_0%,#5c2a69,transparent_45%),linear-gradient(145deg,#211027,#35123e)] overflow-y-auto px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-6"
+    data-mobile-nav
+    hidden
+  >
     <Eyebrow tone="light">Explore Twisma</Eyebrow>
-    {links.map(([label, href], index) => <a href={href} data-menu-link style={`--d:${index * 45}ms`} class="rise border-b border-white/15 py-4 font-display text-3xl text-ivory">{label}</a>)}
-    <Button href="#contact" variant="soft" class="mt-auto" data-menu-link>Let’s talk <Arrow /></Button>
+    {links.map(([label, href], index) => (
+      <a
+        href={href}
+        data-menu-link
+        style={`--d:${index * 45}ms`}
+        class="rise border-b border-white/15 py-4 font-display text-3xl text-ivory"
+      >
+        {label}
+      </a>
+    ))}
+    <Button href="#contact" variant="soft" class="mt-auto" data-menu-link>
+      Let’s talk <Arrow />
+    </Button>
   </nav>
 </header>

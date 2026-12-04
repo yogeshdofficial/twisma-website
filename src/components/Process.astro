@@ -1,22 +1,56 @@
 ---
-import { process } from '../data.js'
-import Eyebrow from './Eyebrow.astro'
+import { process } from "../data.js";
+import Eyebrow from "./Eyebrow.astro";
 const markerTones = [
-  'border-[#bc8dcb] bg-[#f8f0e7]',
-  'border-[#e4a88e] bg-[#fff0e7]',
-  'border-[#e6c15c] bg-[#fff4cf]',
-  'border-[#98c7a6] bg-[#e4f3e7]',
-  'border-[#8fb5d6] bg-[#e5f1fa]',
-]
+  "border-[#bc8dcb] bg-[#f8f0e7]",
+  "border-[#e4a88e] bg-[#fff0e7]",
+  "border-[#e6c15c] bg-[#fff4cf]",
+  "border-[#98c7a6] bg-[#e4f3e7]",
+  "border-[#8fb5d6] bg-[#e5f1fa]",
+];
 ---
-<section id="process" aria-labelledby="process-h" class="[content-visibility:auto] [contain-intrinsic-size:auto_720px] bg-ivory-warm">
+
+<section
+  id="process"
+  aria-labelledby="process-h"
+  class="[content-visibility:auto] [contain-intrinsic-size:auto_720px] bg-ivory-warm"
+>
   <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-7 sm:py-16 md:px-10 md:py-20 lg:grid-cols-[.8fr_2.7fr] lg:gap-16 lg:py-24">
-    <div class="reveal"><Eyebrow>How we work</Eyebrow><h2 id="process-h" class="mt-3 max-w-[450px] font-display text-4xl font-bold leading-[1.03] text-aubergine sm:text-5xl">A simple process to build, launch and grow.</h2><p class="mt-5 max-w-sm text-sm leading-relaxed text-charcoal/70 sm:text-base">Clear steps, connected thinking and room to shape the work around what your business actually needs.</p></div>
-    <ol class="process-list relative reveal grid grid-cols-1 gap-0 md:grid-cols-3 md:gap-x-5 md:gap-y-7 lg:grid-cols-5 lg:gap-x-[clamp(12px,1.4vw,20px)]" aria-label="Twisma’s five-step process">
-      {process.map(([title, description], index) => <li class="process-step relative grid min-h-0 grid-cols-[44px_minmax(0,1fr)] items-start gap-x-3.5 pb-6 md:min-h-[142px] md:grid-cols-1 md:grid-rows-[44px_auto] md:gap-x-0 md:gap-y-2.5 md:pb-3 lg:min-h-[150px] lg:pb-3">
-        <span aria-hidden="true" class={`process-step__number relative z-[1] grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 font-sans text-xs font-extrabold leading-none tracking-[.02em] text-aubergine [font-variant-numeric:tabular-nums] ${markerTones[index]}`}>{String(index + 1).padStart(2, '0')}</span>
-        <div class="min-w-0 pt-1 md:pt-0"><h3 class="m-0 font-display text-xl font-bold leading-[1.12] text-aubergine">{title}</h3><p class="mt-[7px] max-w-[480px] text-[13px] leading-[1.65] text-[#6a606d] md:max-w-[220px] md:text-xs md:leading-relaxed">{description}</p></div>
-      </li>)}
+    <div class="reveal">
+      <Eyebrow>How we work</Eyebrow>
+      <h2
+        id="process-h"
+        class="mt-3 max-w-[450px] font-display text-4xl font-bold leading-[1.03] text-aubergine sm:text-5xl"
+      >
+        A simple process to build, launch and grow.
+      </h2>
+      <p class="mt-5 max-w-sm text-sm leading-relaxed text-charcoal/70 sm:text-base">
+        Clear steps, connected thinking and room to shape the work around what your business
+        actually needs.
+      </p>
+    </div>
+    <ol
+      class="process-list relative reveal grid grid-cols-1 gap-0 md:grid-cols-3 md:gap-x-5 md:gap-y-7 lg:grid-cols-5 lg:gap-x-[clamp(12px,1.4vw,20px)]"
+      aria-label="Twisma’s five-step process"
+    >
+      {process.map(([title, description], index) => (
+        <li class="process-step relative grid min-h-0 grid-cols-[44px_minmax(0,1fr)] items-start gap-x-3.5 pb-6 md:min-h-[142px] md:grid-cols-1 md:grid-rows-[44px_auto] md:gap-x-0 md:gap-y-2.5 md:pb-3 lg:min-h-[150px] lg:pb-3">
+          <span
+            aria-hidden="true"
+            class={`process-step__number relative z-[1] grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 font-sans text-xs font-extrabold leading-none tracking-[.02em] text-aubergine [font-variant-numeric:tabular-nums] ${markerTones[index]}`}
+          >
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <div class="min-w-0 pt-1 md:pt-0">
+            <h3 class="m-0 font-display text-xl font-bold leading-[1.12] text-aubergine">
+              {title}
+            </h3>
+            <p class="mt-[7px] max-w-[480px] text-[13px] leading-[1.65] text-[#6a606d] md:max-w-[220px] md:text-xs md:leading-relaxed">
+              {description}
+            </p>
+          </div>
+        </li>
+      ))}
     </ol>
   </div>
 </section>

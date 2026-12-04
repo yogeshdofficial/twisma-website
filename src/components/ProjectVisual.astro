@@ -1,29 +1,155 @@
 ---
-const { item } = Astro.props
+const { item } = Astro.props;
 const tones = {
-  plum: 'bg-[linear-gradient(145deg,#9a6ca7,#4b2057_58%,#29102f)] text-white',
-  peach: 'bg-[linear-gradient(145deg,#f9dbc8,#df9d85)] text-[#432039]',
-  butter: 'bg-[linear-gradient(145deg,#ffedbd,#d4a45a)] text-[#45293a]',
-  mint: 'bg-[linear-gradient(145deg,#dff0dd,#83af96)] text-[#173c33]',
-  blue: 'bg-[linear-gradient(145deg,#d7e9f6,#7a9fbf)] text-[#1d344d]',
-  lilac: 'bg-[linear-gradient(145deg,#f0e0f4,#b58ac8)] text-[#44204e]',
-  rose: 'bg-[linear-gradient(145deg,#f5d9e4,#c47896)] text-[#512139]',
-  sage: 'bg-[linear-gradient(145deg,#dbe8d6,#8d9e75)] text-[#243c31]',
-  warm: 'bg-[linear-gradient(145deg,#edd5b2,#ae7a56)] text-[#43291e]',
-}
+  plum: "bg-[linear-gradient(145deg,#9a6ca7,#4b2057_58%,#29102f)] text-white",
+  peach: "bg-[linear-gradient(145deg,#f9dbc8,#df9d85)] text-[#432039]",
+  butter: "bg-[linear-gradient(145deg,#ffedbd,#d4a45a)] text-[#45293a]",
+  mint: "bg-[linear-gradient(145deg,#dff0dd,#83af96)] text-[#173c33]",
+  blue: "bg-[linear-gradient(145deg,#d7e9f6,#7a9fbf)] text-[#1d344d]",
+  lilac: "bg-[linear-gradient(145deg,#f0e0f4,#b58ac8)] text-[#44204e]",
+  rose: "bg-[linear-gradient(145deg,#f5d9e4,#c47896)] text-[#512139]",
+  sage: "bg-[linear-gradient(145deg,#dbe8d6,#8d9e75)] text-[#243c31]",
+  warm: "bg-[linear-gradient(145deg,#edd5b2,#ae7a56)] text-[#43291e]",
+};
 ---
-<div class={`project-visual relative isolate flex h-full min-h-[inherit] flex-col justify-between overflow-hidden p-[13px] ${tones[item.tone] || tones.plum}`} role="img" aria-label={`Designed placeholder for ${item.title}`}>
-  <div class="relative z-[1] flex items-center justify-between gap-2.5 text-[8px] font-extrabold tracking-[.13em]"><span>TWISMA / SELECTED WORK</span><span>{item.mark}</span></div>
-  <div class="absolute inset-[18%_8%_12%] grid place-items-center" aria-hidden="true">
-    {item.visual === 'identity' && <div class="identity-board"><span class="identity-board__symbol">t.</span><span class="identity-board__name">a brand<br />with a point<br />of view.</span><div class="swatch-row"><i></i><i></i><i></i><i></i></div></div>}
-    {item.visual === 'packaging' && <div class="packaging-scene"><span class="package-box package-box--back"></span><span class="package-box package-box--front"><b>BRAND</b><small>PACKAGING / 02</small></span><span class="package-tag"></span></div>}
-    {item.visual === 'product' && <div class="product-scene"><span class="product-shadow"></span><span class="product-bottle"><i></i><b>STUDIO<br />OBJECT</b></span><span class="product-stone"></span></div>}
-    {item.visual === 'food' && <div class="food-scene"><span class="food-plate"><i></i><i></i><i></i></span><span class="food-leaf"></span><span class="food-caption">A taste of the story.</span></div>}
-    {item.visual === 'video' && <div class="video-scene"><div class="video-scene__screen"><span class="project-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg></span><span>THE BRAND FILM</span></div><span class="video-scene__stand"></span></div>}
-    {item.visual === 'social' && <div class="social-scene"><span class="social-post social-post--one"><b>01</b><i></i></span><span class="social-post social-post--two"><b>02</b><i></i></span><span class="social-post social-post--three"><b>03</b><i></i></span></div>}
-    {item.visual === 'campaign' && <div class="campaign-scene"><span class="campaign-poster"><b>MAKE<br />SOME<br /><em>NOISE.</em></b><i></i></span><span class="campaign-sticker">CAMPAIGN / 07</span></div>}
-    {item.visual === 'retail' && <div class="retail-scene"><span class="retail-awning"><i></i><i></i><i></i><i></i></span><span class="retail-window"><b>YOUR<br />STORE</b></span><span class="retail-door"></span></div>}
-    {item.visual === 'hospitality' && <div class="hospitality-scene"><span class="hospitality-lamp"></span><span class="hospitality-table"></span><span class="hospitality-chair hospitality-chair--one"></span><span class="hospitality-chair hospitality-chair--two"></span><span class="hospitality-plant"></span></div>}
+
+<div
+  class={`project-visual relative isolate flex h-full min-h-[inherit] flex-col justify-between overflow-hidden p-[13px] ${tones[item.tone] || tones.plum}`}
+  role="img"
+  aria-label={`Designed placeholder for ${item.title}`}
+>
+  <div class="relative z-[1] flex items-center justify-between gap-2.5 text-[8px] font-extrabold tracking-[.13em]">
+    <span>TWISMA / SELECTED WORK</span>
+    <span>{item.mark}</span>
   </div>
-  <div class="relative z-[1] flex items-center justify-between gap-2.5 text-[8px] font-extrabold tracking-[.13em] opacity-75"><span>{item.kind.toUpperCase()}</span><span>VISUAL PLACEHOLDER</span></div>
+  <div class="absolute inset-[18%_8%_12%] grid place-items-center" aria-hidden="true">
+    {item.visual === "identity" && (
+      <div class="identity-board">
+        <span class="identity-board__symbol">t.</span>
+        <span class="identity-board__name">
+          a brand
+          <br />
+          with a point
+          <br />
+          of view.
+        </span>
+        <div class="swatch-row">
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+        </div>
+      </div>
+    )}
+    {item.visual === "packaging" && (
+      <div class="packaging-scene">
+        <span class="package-box package-box--back"></span>
+        <span class="package-box package-box--front">
+          <b>BRAND</b>
+          <small>PACKAGING / 02</small>
+        </span>
+        <span class="package-tag"></span>
+      </div>
+    )}
+    {item.visual === "product" && (
+      <div class="product-scene">
+        <span class="product-shadow"></span>
+        <span class="product-bottle">
+          <i></i>
+          <b>
+            STUDIO
+            <br />
+            OBJECT
+          </b>
+        </span>
+        <span class="product-stone"></span>
+      </div>
+    )}
+    {item.visual === "food" && (
+      <div class="food-scene">
+        <span class="food-plate">
+          <i></i>
+          <i></i>
+          <i></i>
+        </span>
+        <span class="food-leaf"></span>
+        <span class="food-caption">A taste of the story.</span>
+      </div>
+    )}
+    {item.visual === "video" && (
+      <div class="video-scene">
+        <div class="video-scene__screen">
+          <span class="project-play">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </span>
+          <span>THE BRAND FILM</span>
+        </div>
+        <span class="video-scene__stand"></span>
+      </div>
+    )}
+    {item.visual === "social" && (
+      <div class="social-scene">
+        <span class="social-post social-post--one">
+          <b>01</b>
+          <i></i>
+        </span>
+        <span class="social-post social-post--two">
+          <b>02</b>
+          <i></i>
+        </span>
+        <span class="social-post social-post--three">
+          <b>03</b>
+          <i></i>
+        </span>
+      </div>
+    )}
+    {item.visual === "campaign" && (
+      <div class="campaign-scene">
+        <span class="campaign-poster">
+          <b>
+            MAKE
+            <br />
+            SOME
+            <br />
+            <em>NOISE.</em>
+          </b>
+          <i></i>
+        </span>
+        <span class="campaign-sticker">CAMPAIGN / 07</span>
+      </div>
+    )}
+    {item.visual === "retail" && (
+      <div class="retail-scene">
+        <span class="retail-awning">
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+        </span>
+        <span class="retail-window">
+          <b>
+            YOUR
+            <br />
+            STORE
+          </b>
+        </span>
+        <span class="retail-door"></span>
+      </div>
+    )}
+    {item.visual === "hospitality" && (
+      <div class="hospitality-scene">
+        <span class="hospitality-lamp"></span>
+        <span class="hospitality-table"></span>
+        <span class="hospitality-chair hospitality-chair--one"></span>
+        <span class="hospitality-chair hospitality-chair--two"></span>
+        <span class="hospitality-plant"></span>
+      </div>
+    )}
+  </div>
+  <div class="relative z-[1] flex items-center justify-between gap-2.5 text-[8px] font-extrabold tracking-[.13em] opacity-75">
+    <span>{item.kind.toUpperCase()}</span>
+    <span>VISUAL PLACEHOLDER</span>
+  </div>
 </div>
