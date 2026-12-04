@@ -32,33 +32,33 @@ const accents = {
     <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-6">
       {services.map((service, index) => (
         <article
-          class={`group relative col-span-1 flex min-h-0 flex-col items-start overflow-hidden rounded-[18px] border border-white/40 p-[clamp(18px,2vw,25px)] text-aubergine shadow-[0_12px_30px_rgba(13,4,17,.12)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(13,4,17,.2)] sm:min-h-[235px] lg:min-h-[255px] ${index < 3 ? "lg:col-span-2" : "lg:col-span-3 lg:min-h-[220px]"} ${accents[service.accent] || accents.lilac}`}
+          class={`group relative col-span-1 flex min-h-0 flex-col items-start overflow-hidden rounded-[18px] border border-white/40 p-[clamp(18px,2vw,25px)] text-aubergine shadow-[0_12px_30px_rgba(13,4,17,.12)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(13,4,17,.2)] sm:min-h-[235px] lg:min-h-[255px] ${index < 3 ? "lg:col-span-2" : "lg:col-span-3 lg:min-h-[220px]"} ${accents[service.accent as keyof typeof accents] || accents.lilac}`}
           style={`--d:${index * 55}ms`}
         >
           <div class="flex w-full items-center justify-between">
             <span class="grid h-[46px] w-[46px] place-items-center rounded-[14px] border border-aubergine/10 bg-white/55 text-aubergine">
               <Icon name={service.icon} />
             </span>
-            <span class="text-[10px] font-extrabold tracking-[.14em] text-aubergine/50">
+            <span class="text-[11px] font-extrabold tracking-[.14em] text-aubergine/60">
               0{index + 1}
             </span>
           </div>
           <h3 class="mt-4 max-w-[260px] font-display text-[clamp(21px,2vw,27px)] font-bold leading-[1.02] text-aubergine">
             {service.title}
           </h3>
-          <p class="mt-[9px] max-w-[360px] text-xs leading-[1.55] text-aubergine/80">
+          <p class="mt-[9px] max-w-[360px] text-[13px] leading-[1.55] text-aubergine/80">
             {service.blurb}
           </p>
           <ul class="mt-[13px] flex flex-wrap gap-1.5">
             {service.items.map((item) => (
-              <li class="rounded-full border border-aubergine/15 bg-white/30 px-2 py-[5px] text-[10px] font-bold text-[#3c2442]">
+              <li class="rounded-full border border-aubergine/15 bg-white/30 px-2.5 py-1.5 text-xs font-bold text-[#3c2442]">
                 {item}
               </li>
             ))}
           </ul>
           <a
             href="#contact"
-            class="mt-auto inline-flex items-center gap-[7px] pt-4 text-[11px] font-extrabold text-aubergine"
+            class="mt-auto inline-flex min-h-11 items-center gap-[7px] pt-2 text-xs font-extrabold text-aubergine"
           >
             Talk about this <Arrow />
           </a>

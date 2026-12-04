@@ -4,20 +4,26 @@ interface Props {
   class?: string;
   id?: string;
   name?: string;
-  type?: string;
+  type?: "text" | "email" | "tel" | "url" | "number" | "search";
   placeholder?: string;
   autocomplete?: string;
   required?: boolean;
   rows?: number;
   [attribute: string]: unknown;
 }
-const { as: element = "input", class: className = "", ...attributes } = Astro.props as Props;
+const {
+  as: element = "input",
+  class: className = "",
+  rows: _rows,
+  ...attributes
+} = Astro.props as Props;
+const rows = _rows;
 const classes =
   `min-h-12 w-full rounded-xl border border-white/25 bg-white/[.04] px-4 py-3.5 text-base text-ivory placeholder:text-lavender/65 transition-colors focus:border-lavender-bright focus:bg-white/[.08] focus:outline-none ${className}`.trim();
 ---
 
 {element === "textarea" ? (
-  <textarea class={classes} {...attributes}><slot /></textarea>
+  <textarea class={classes} rows={rows} {...attributes}><slot /></textarea>
 ) : element === "select" ? (
   <select class={`${classes} [&>option]:text-charcoal`} {...attributes}>
     <slot />

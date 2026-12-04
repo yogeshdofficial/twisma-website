@@ -1,6 +1,8 @@
 // Progressive-enhancement layer for the static Twisma site.
-const $ = <T extends Element = HTMLElement>(selector: string, root: ParentNode = document): T | null =>
-  root.querySelector<T>(selector);
+const $ = <T extends Element = HTMLElement>(
+  selector: string,
+  root: ParentNode = document,
+): T | null => root.querySelector<T>(selector);
 const $$ = <T extends Element = HTMLElement>(selector: string, root: ParentNode = document): T[] =>
   Array.from(root.querySelectorAll<T>(selector));
 
@@ -15,7 +17,9 @@ const ensureInstagramScript = (): Promise<void> => {
   if (instagramWindow.instgrm?.Embeds) return Promise.resolve();
   if (instagramScriptPromise) return instagramScriptPromise;
   instagramScriptPromise = new Promise((resolve, reject) => {
-    const existing = document.querySelector<HTMLScriptElement>('script[src="https://www.instagram.com/embed.js"]');
+    const existing = document.querySelector<HTMLScriptElement>(
+      'script[src="https://www.instagram.com/embed.js"]',
+    );
     const script = existing ?? document.createElement("script");
     script.src = "https://www.instagram.com/embed.js";
     script.async = true;
@@ -44,7 +48,8 @@ const createInstagramEmbed = (url: string): HTMLElement => {
   quote.className = "instagram-media";
   quote.dataset.instgrmPermalink = url;
   quote.dataset.instgrmVersion = "14";
-  quote.style.cssText = "background:#fff;border:0;border-radius:12px;box-shadow:none;margin:0 auto;max-width:540px;min-width:250px;padding:0;width:100%;";
+  quote.style.cssText =
+    "background:#fff;border:0;border-radius:12px;box-shadow:none;margin:0 auto;max-width:540px;min-width:250px;padding:0;width:100%;";
   const wrapper = document.createElement("div");
   wrapper.style.cssText = "padding:14px;text-align:center;";
   const link = document.createElement("a");
@@ -60,7 +65,11 @@ const createInstagramEmbed = (url: string): HTMLElement => {
 
 const createPlayer = (provider: string, rawUrl: string): HTMLElement | null => {
   let parsed: URL;
-  try { parsed = new URL(rawUrl, window.location.href); } catch { return null; }
+  try {
+    parsed = new URL(rawUrl, window.location.href);
+  } catch {
+    return null;
+  }
   if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return null;
 
   if (provider === "instagram" && /(^|\.)instagram\.com$/i.test(parsed.hostname)) {
@@ -70,13 +79,21 @@ const createPlayer = (provider: string, rawUrl: string): HTMLElement | null => {
     return createInstagramEmbed(canonical);
   }
 
-  if (provider === "youtube" && (parsed.hostname === "youtu.be" || /(^|\.)youtube\.com$/i.test(parsed.hostname))) {
-    const id = parsed.hostname === "youtu.be" ? parsed.pathname.slice(1) : parsed.searchParams.get("v") ?? parsed.pathname.match(/\/(?:shorts|embed)\/([^/]+)/)?.[1];
+  if (
+    provider === "youtube" &&
+    (parsed.hostname === "youtu.be" || /(^|\.)youtube\.com$/i.test(parsed.hostname))
+  ) {
+    const id =
+      parsed.hostname === "youtu.be"
+        ? parsed.pathname.slice(1)
+        : (parsed.searchParams.get("v") ??
+          parsed.pathname.match(/\/(?:shorts|embed)\/([^/]+)/)?.[1]);
     if (!id || !/^[A-Za-z0-9_-]{6,}$/.test(id)) return null;
     const frame = document.createElement("iframe");
     frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
     frame.title = "Twisma project video on YouTube";
-    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    frame.allow =
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
     frame.allowFullscreen = true;
     frame.loading = "eager";
     frame.className = "aspect-video w-full max-w-[900px] rounded-xl bg-black";
@@ -105,7 +122,11 @@ const createPlayer = (provider: string, rawUrl: string): HTMLElement | null => {
     video.className = "max-h-[76vh] max-w-full rounded-xl bg-black";
     const source = document.createElement("source");
     source.src = parsed.href;
-    source.type = parsed.pathname.toLowerCase().endsWith(".webm") ? "video/webm" : parsed.pathname.toLowerCase().endsWith(".ogg") ? "video/ogg" : "video/mp4";
+    source.type = parsed.pathname.toLowerCase().endsWith(".webm")
+      ? "video/webm"
+      : parsed.pathname.toLowerCase().endsWith(".ogg")
+        ? "video/ogg"
+        : "video/mp4";
     video.append(source);
     return video;
   }
@@ -113,44 +134,51 @@ const createPlayer = (provider: string, rawUrl: string): HTMLElement | null => {
   return null;
 };
 
-$$<HTMLButtonElement>("[data-open-media]").forEach((button) => button.addEventListener("click", async () => {
-  if (!mediaDialog || !mediaStage) return;
-  const provider = button.dataset.mediaProvider ?? "instagram";
-  const url = button.dataset.mediaUrl ?? "";
-  const title = button.dataset.mediaTitle ?? "Selected work";
-  const external = button.dataset.mediaSource || url;
-  mediaStage.replaceChildren();
-  if (mediaTitle) mediaTitle.textContent = title;
-  if (mediaExternal) {
-    mediaExternal.href = external || "#";
-    mediaExternal.textContent = provider === "instagram" ? "Open on Instagram ↗" : "Open original ↗";
-    mediaExternal.hidden = !external;
-  }
-  if (mediaStatus) mediaStatus.textContent = provider === "instagram"
-    ? "Instagram controls are provided by Instagram. If the embed is restricted, open the original Reel."
-    : "Use the player's controls to watch the project.";
-
-  const player = createPlayer(provider, url);
-  if (!player) {
-    const message = document.createElement("p");
-    message.className = "max-w-md text-center text-sm leading-relaxed text-white/75";
-    message.textContent = "This video link could not be embedded. Open the original post to watch it.";
-    mediaStage.append(message);
-  } else {
-    mediaStage.append(player);
-  }
-
-  if (!mediaDialog.open) mediaDialog.showModal();
-  if (provider === "instagram" && player) {
-    try {
-      await ensureInstagramScript();
-      requestAnimationFrame(() => instagramWindow.instgrm?.Embeds?.process());
-    } catch {
-      if (mediaStatus) mediaStatus.textContent = "Instagram could not load its player here. Use the original Reel link below.";
+$$<HTMLButtonElement>("[data-open-media]").forEach((button) =>
+  button.addEventListener("click", async () => {
+    if (!mediaDialog || !mediaStage) return;
+    const provider = button.dataset.mediaProvider ?? "instagram";
+    const url = button.dataset.mediaUrl ?? "";
+    const title = button.dataset.mediaTitle ?? "Selected work";
+    const external = button.dataset.mediaSource || url;
+    mediaStage.replaceChildren();
+    if (mediaTitle) mediaTitle.textContent = title;
+    if (mediaExternal) {
+      mediaExternal.href = external || "#";
+      mediaExternal.textContent =
+        provider === "instagram" ? "Open on Instagram ↗" : "Open original ↗";
+      mediaExternal.hidden = !external;
     }
-  }
-  if (player instanceof HTMLVideoElement) void player.play().catch(() => undefined);
-}));
+    if (mediaStatus)
+      mediaStatus.textContent =
+        provider === "instagram"
+          ? "Playback controls come from Instagram. If the video doesn’t load, open it on Instagram."
+          : "Use the player controls to watch the project.";
+
+    const player = createPlayer(provider, url);
+    if (!player) {
+      const message = document.createElement("p");
+      message.className = "max-w-md text-center text-sm leading-relaxed text-white/75";
+      message.textContent = "This video can’t be played here. Open the original post to watch it.";
+      mediaStage.append(message);
+    } else {
+      mediaStage.append(player);
+    }
+
+    if (!mediaDialog.open) mediaDialog.showModal();
+    if (provider === "instagram" && player) {
+      try {
+        await ensureInstagramScript();
+        requestAnimationFrame(() => instagramWindow.instgrm?.Embeds?.process());
+      } catch {
+        if (mediaStatus)
+          mediaStatus.textContent =
+            "Instagram’s player couldn’t load here. Use the link below to watch it on Instagram.";
+      }
+    }
+    if (player instanceof HTMLVideoElement) void player.play().catch(() => undefined);
+  }),
+);
 
 $<HTMLButtonElement>("[data-media-close]")?.addEventListener("click", closeMediaDialog);
 mediaDialog?.addEventListener("click", (event: MouseEvent) => {
@@ -158,17 +186,173 @@ mediaDialog?.addEventListener("click", (event: MouseEvent) => {
 });
 mediaDialog?.addEventListener("close", () => mediaStage?.replaceChildren());
 
+// Reel players: custom play/pause, lazy loading, one video at a time.
+// Nothing downloads until a card is near the viewport (metadata only) or played.
+const reels = $$<HTMLElement>("[data-reel]");
+const saveData = (
+  navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }
+).connection;
+const lowBandwidth = Boolean(saveData?.saveData) || /(^|-)2g$/.test(saveData?.effectiveType ?? "");
+const formatTime = (seconds: number): string => {
+  const whole = Math.max(0, Math.floor(seconds));
+  return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
+};
+const pauseAllReels = (except?: HTMLVideoElement): void => {
+  reels.forEach((reel) => {
+    const other = $<HTMLVideoElement>("[data-reel-video]", reel);
+    if (other && other !== except && !other.paused) other.pause();
+  });
+};
+
+reels.forEach((reel) => {
+  const video = $<HTMLVideoElement>("[data-reel-video]", reel);
+  const playButton = $<HTMLButtonElement>("[data-vc-play]", reel);
+  const muteButton = $<HTMLButtonElement>("[data-vc-mute]", reel);
+  const seek = $<HTMLInputElement>("[data-vc-seek]", reel);
+  const surface = $<HTMLElement>("[data-vc-toggle]", reel);
+  if (!video || !playButton || !muteButton || !seek || !surface) return;
+  const title = reel.dataset.title ?? "video";
+  let idleTimer = 0;
+  let scrubbing = false;
+
+  const wake = (): void => {
+    reel.dataset.idle = "false";
+    window.clearTimeout(idleTimer);
+    if (!video.paused)
+      idleTimer = window.setTimeout(() => {
+        reel.dataset.idle = "true";
+      }, 2600);
+  };
+  const setState = (state: "playing" | "paused"): void => {
+    reel.dataset.state = state;
+    const label = state === "playing" ? `Pause ${title}` : `Play ${title}`;
+    playButton.setAttribute("aria-label", label);
+    wake();
+  };
+  const paintProgress = (): void => {
+    if (scrubbing || !video.duration || !Number.isFinite(video.duration)) return;
+    const ratio = video.currentTime / video.duration;
+    seek.value = String(Math.round(ratio * 1000));
+    seek.style.setProperty("--p", `${ratio * 100}%`);
+    seek.setAttribute(
+      "aria-valuetext",
+      `${formatTime(video.currentTime)} of ${formatTime(video.duration)}`,
+    );
+  };
+  const toggle = (): void => {
+    if (video.paused) {
+      pauseAllReels(video);
+      reel.dataset.error = "false";
+      void video.play().catch(() => {
+        reel.dataset.loading = "false";
+      });
+    } else {
+      video.pause();
+    }
+  };
+
+  playButton.addEventListener("click", toggle);
+  surface.addEventListener("click", toggle);
+  muteButton.addEventListener("click", () => {
+    video.muted = !video.muted;
+    reel.dataset.muted = String(video.muted);
+    muteButton.setAttribute("aria-pressed", String(video.muted));
+    muteButton.setAttribute("aria-label", video.muted ? "Unmute" : "Mute");
+    wake();
+  });
+  seek.addEventListener("input", () => {
+    scrubbing = true;
+    if (video.duration) video.currentTime = (Number(seek.value) / 1000) * video.duration;
+    seek.style.setProperty("--p", `${Number(seek.value) / 10}%`);
+    wake();
+  });
+  seek.addEventListener("change", () => {
+    scrubbing = false;
+    paintProgress();
+  });
+
+  video.addEventListener("play", () => {
+    reel.dataset.loading = video.readyState < 3 ? "true" : "false";
+    setState("playing");
+  });
+  video.addEventListener("pause", () => {
+    reel.dataset.loading = "false";
+    setState("paused");
+  });
+  video.addEventListener("waiting", () => {
+    if (!video.paused) reel.dataset.loading = "true";
+  });
+  video.addEventListener("playing", () => {
+    reel.dataset.loading = "false";
+  });
+  video.addEventListener("canplay", () => {
+    reel.dataset.loading = "false";
+  });
+  video.addEventListener("timeupdate", paintProgress);
+  video.addEventListener("error", () => {
+    reel.dataset.loading = "false";
+    reel.dataset.error = "true";
+  });
+
+  ["pointermove", "pointerdown", "focusin", "keydown"].forEach((name) =>
+    reel.addEventListener(name, wake, { passive: true }),
+  );
+  reel.addEventListener("focusout", () => {
+    if (!video.paused) wake();
+  });
+  reel.dataset.idle = "false";
+});
+
+if (reels.length && "IntersectionObserver" in window) {
+  // Warm up metadata shortly before a card scrolls into view so the first tap starts quickly.
+  const warmObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const video = $<HTMLVideoElement>("[data-reel-video]", entry.target as HTMLElement);
+        if (video && video.preload === "none" && !lowBandwidth) video.preload = "metadata";
+        observer.unobserve(entry.target);
+      });
+    },
+    { rootMargin: "400px 0px" },
+  );
+  // Stop playback when a video leaves the screen.
+  const visibilityObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const video = $<HTMLVideoElement>("[data-reel-video]", entry.target as HTMLElement);
+        if (video && !entry.isIntersecting && !video.paused) video.pause();
+      });
+    },
+    { threshold: 0.2 },
+  );
+  reels.forEach((reel) => {
+    warmObserver.observe(reel);
+    visibilityObserver.observe(reel);
+  });
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) pauseAllReels();
+});
+
 // Hide optional local testimonial media if a supplied asset is missing.
 // The surrounding frame remains clean instead of showing a broken-media icon.
 const localMedia = $$<HTMLImageElement | HTMLVideoElement>("[data-local-media]");
 localMedia.forEach((media) => {
   const hideIfUnavailable = (): void => {
-    const unavailable = media instanceof HTMLImageElement
-      ? media.complete && media.naturalWidth === 0
-      : Boolean(media.error);
+    const unavailable =
+      media instanceof HTMLImageElement
+        ? media.complete && media.naturalWidth === 0
+        : Boolean(media.error);
     if (unavailable) media.hidden = true;
   };
-  media.addEventListener("error", () => { media.hidden = true; }, { once: true });
+  media.addEventListener(
+    "error",
+    () => {
+      media.hidden = true;
+    },
+    { once: true },
+  );
   hideIfUnavailable();
 });
 
@@ -290,10 +474,16 @@ window.addEventListener("keydown", (event: KeyboardEvent) => {
   if (!focusable.length) return;
   const first = focusable[0];
   const last = focusable[focusable.length - 1];
-  if (event.shiftKey && (document.activeElement === first || !mobileNav.contains(document.activeElement))) {
+  if (
+    event.shiftKey &&
+    (document.activeElement === first || !mobileNav.contains(document.activeElement))
+  ) {
     event.preventDefault();
     last.focus();
-  } else if (!event.shiftKey && (document.activeElement === last || !mobileNav.contains(document.activeElement))) {
+  } else if (
+    !event.shiftKey &&
+    (document.activeElement === last || !mobileNav.contains(document.activeElement))
+  ) {
     event.preventDefault();
     first.focus();
   }
@@ -307,16 +497,22 @@ desktopNavigation.addEventListener?.("change", (event) => {
 
 // Scroll-triggered reveals; keep everything visible if the API is unavailable or motion is reduced.
 const revealItems = $$<HTMLElement>(".reveal");
-if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+if (
+  "IntersectionObserver" in window &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
   document.documentElement.classList.add("motion-ready");
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("in");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+  );
   revealItems.forEach((item) => revealObserver.observe(item));
 } else {
   revealItems.forEach((item) => item.classList.add("in"));
@@ -326,17 +522,19 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
 const workFilterButtons = $$<HTMLButtonElement>("[data-work-filter]");
 const projects = $$<HTMLElement>("[data-project]");
 const workCount = $<HTMLElement>("[data-work-count]");
-workFilterButtons.forEach((button) => button.addEventListener("click", () => {
-  const filter = button.dataset.workFilter ?? "All";
-  workFilterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-  let visible = 0;
-  projects.forEach((project) => {
-    const show = filter === "All" || project.dataset.kind === filter;
-    project.hidden = !show;
-    if (show) visible += 1;
-  });
-  if (workCount) workCount.textContent = String(visible).padStart(2, "0");
-}));
+workFilterButtons.forEach((button) =>
+  button.addEventListener("click", () => {
+    const filter = button.dataset.workFilter ?? "All";
+    workFilterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+    let visible = 0;
+    projects.forEach((project) => {
+      const show = filter === "All" || project.dataset.kind === filter;
+      project.hidden = !show;
+      if (show) visible += 1;
+    });
+    if (workCount) workCount.textContent = `${visible} ${visible === 1 ? "project" : "projects"}`;
+  }),
+);
 
 // Testimonial category tabs and previous/next controls.
 const storyTabs = $$<HTMLButtonElement>("[data-story-tab]");
@@ -350,38 +548,60 @@ const showStory = (index: number, moveFocus = false): void => {
     tab.setAttribute("aria-selected", String(active));
     tab.tabIndex = active ? 0 : -1;
   });
-  storyPanels.forEach((panel, i) => { panel.hidden = i !== activeStory; });
+  storyPanels.forEach((panel, i) => {
+    panel.hidden = i !== activeStory;
+  });
   if (instagramWindow.instgrm?.Embeds) instagramWindow.instgrm.Embeds.process();
   if (moveFocus) storyTabs[activeStory]?.focus();
 };
 storyTabs.forEach((tab, index) => tab.addEventListener("click", () => showStory(index)));
-storyTabs.forEach((tab) => tab.addEventListener("keydown", (event: KeyboardEvent) => {
-  if (event.key === "ArrowRight") { event.preventDefault(); showStory(activeStory + 1, true); }
-  if (event.key === "ArrowLeft") { event.preventDefault(); showStory(activeStory - 1, true); }
-  if (event.key === "Home") { event.preventDefault(); showStory(0, true); }
-  if (event.key === "End") { event.preventDefault(); showStory(storyTabs.length - 1, true); }
-}));
-$<HTMLButtonElement>("[data-story-prev]")?.addEventListener("click", () => showStory(activeStory - 1));
-$<HTMLButtonElement>("[data-story-next]")?.addEventListener("click", () => showStory(activeStory + 1));
+storyTabs.forEach((tab) =>
+  tab.addEventListener("keydown", (event: KeyboardEvent) => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      showStory(activeStory + 1, true);
+    }
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      showStory(activeStory - 1, true);
+    }
+    if (event.key === "Home") {
+      event.preventDefault();
+      showStory(0, true);
+    }
+    if (event.key === "End") {
+      event.preventDefault();
+      showStory(storyTabs.length - 1, true);
+    }
+  }),
+);
+$<HTMLButtonElement>("[data-story-prev]")?.addEventListener("click", () =>
+  showStory(activeStory - 1),
+);
+$<HTMLButtonElement>("[data-story-next]")?.addEventListener("click", () =>
+  showStory(activeStory + 1),
+);
 showStory(0);
 
 // FAQ accordion: one answer open at a time.
 const faqTriggers = $$<HTMLButtonElement>("[data-faq-trigger]");
-faqTriggers.forEach((trigger) => trigger.addEventListener("click", () => {
-  const panelId = trigger.getAttribute("aria-controls");
-  const target = panelId ? document.getElementById(panelId) : null;
-  const willOpen = trigger.getAttribute("aria-expanded") !== "true";
-  faqTriggers.forEach((other) => {
-    other.setAttribute("aria-expanded", "false");
-    const otherId = other.getAttribute("aria-controls");
-    const panel = otherId ? document.getElementById(otherId) : null;
-    if (panel) panel.dataset.open = "false";
-    $(".rotate-45", other)?.classList.remove("rotate-45");
-  });
-  trigger.setAttribute("aria-expanded", String(willOpen));
-  if (target) target.dataset.open = String(willOpen);
-  if (willOpen) $(".grid", trigger)?.classList.add("rotate-45");
-}));
+faqTriggers.forEach((trigger) =>
+  trigger.addEventListener("click", () => {
+    const panelId = trigger.getAttribute("aria-controls");
+    const target = panelId ? document.getElementById(panelId) : null;
+    const willOpen = trigger.getAttribute("aria-expanded") !== "true";
+    faqTriggers.forEach((other) => {
+      other.setAttribute("aria-expanded", "false");
+      const otherId = other.getAttribute("aria-controls");
+      const panel = otherId ? document.getElementById(otherId) : null;
+      if (panel) panel.dataset.open = "false";
+      $(".rotate-45", other)?.classList.remove("rotate-45");
+    });
+    trigger.setAttribute("aria-expanded", String(willOpen));
+    if (target) target.dataset.open = String(willOpen);
+    if (willOpen) $(".grid", trigger)?.classList.add("rotate-45");
+  }),
+);
 
 // Contact form opens the visitor's email app; no backend submission is implied.
 const contactForm = $<HTMLFormElement>("[data-contact-form]");
@@ -414,16 +634,12 @@ contactForm?.addEventListener("submit", (event: SubmitEvent) => {
 });
 
 // Mobile contact bar appears after the hero and hides near the contact section.
+// IntersectionObserver avoids layout reads on every scroll event.
 const mobileBar = $<HTMLElement>("[data-mobile-bar]");
 const contactSection = $("#contact");
 const heroSection = $("#top");
 if (mobileBar) {
-  // Measure the actual hero boundary instead of a hard-coded scroll offset. The showcase
-  // now sits directly below the header, so the mobile contact bar should wait until the
-  // visitor has passed the hero itself.
-  let pastHero = heroSection
-    ? heroSection.getBoundingClientRect().bottom <= 0
-    : window.scrollY > 480;
+  let pastHero = false;
   let atContact = false;
   const renderBar = (): void => {
     const visible = pastHero && !atContact;
@@ -433,18 +649,22 @@ if (mobileBar) {
     if (visible) mobileBar.removeAttribute("inert");
     else mobileBar.setAttribute("inert", "");
   };
-  window.addEventListener("scroll", () => {
-    pastHero = heroSection
-      ? heroSection.getBoundingClientRect().bottom <= 0
-      : window.scrollY > 480;
-    renderBar();
-  }, { passive: true });
-  if (contactSection && "IntersectionObserver" in window) {
-    const contactObserver = new IntersectionObserver(([entry]) => {
-      atContact = Boolean(entry?.isIntersecting);
-      renderBar();
-    }, { threshold: 0.15 });
-    contactObserver.observe(contactSection);
+  if ("IntersectionObserver" in window) {
+    if (heroSection) {
+      new IntersectionObserver(([entry]) => {
+        pastHero = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
+        renderBar();
+      }).observe(heroSection);
+    }
+    if (contactSection) {
+      new IntersectionObserver(
+        ([entry]) => {
+          atContact = Boolean(entry?.isIntersecting);
+          renderBar();
+        },
+        { threshold: 0.15 },
+      ).observe(contactSection);
+    }
   }
   renderBar();
 }

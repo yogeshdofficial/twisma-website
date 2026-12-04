@@ -13,7 +13,10 @@ const links: [string, string][] = [
 ];
 ---
 
-<header data-site-header class="sticky top-0 z-40 backdrop-blur-[16px] border-b border-aubergine/10 bg-ivory/95 pt-[env(safe-area-inset-top)]">
+<header
+  data-site-header
+  class="sticky top-0 z-40 backdrop-blur-[16px] border-b border-aubergine/10 bg-ivory/95 pt-[env(safe-area-inset-top)]"
+>
   <a
     href="#main"
     class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:rounded focus:bg-aubergine focus:px-3 focus:py-2 focus:text-ivory"
@@ -30,7 +33,10 @@ const links: [string, string][] = [
         twisma<span class="text-[#a95dc0]">.</span>
       </span>
     </a>
-    <nav aria-label="Main" class="hidden items-center gap-4 text-xs font-bold lg:flex xl:gap-5 2xl:gap-7">
+    <nav
+      aria-label="Main"
+      class="hidden items-center gap-4 text-xs font-bold lg:flex xl:gap-5 2xl:gap-7"
+    >
       {links.map(([label, href]) => (
         <a
           href={href}
@@ -96,12 +102,16 @@ const links: [string, string][] = [
           class="rise flex min-h-[58px] items-center justify-between gap-4 border-b border-white/15 py-3 font-display text-[clamp(1.65rem,7vw,2.15rem)] leading-tight text-ivory transition-colors hover:text-[#e8c5f1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#f2d78a]"
         >
           <span>{label}</span>
-          <span aria-hidden="true" class="font-sans text-base text-[#d6b7e1]">↗</span>
+          <span aria-hidden="true" class="font-sans text-base text-[#d6b7e1]">
+            ↗
+          </span>
         </a>
       ))}
     </div>
     <div class="mt-auto pt-7">
-      <p class="mb-3 max-w-sm text-sm leading-relaxed text-white/70">Have something in mind? Tell us what you’re building.</p>
+      <p class="mb-3 max-w-sm text-sm leading-relaxed text-white/70">
+        Have something in mind? Tell us what you’re building.
+      </p>
       <Button href="#contact" variant="soft" class="w-full" data-menu-link>
         Let’s talk <Arrow />
       </Button>

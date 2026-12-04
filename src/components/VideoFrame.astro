@@ -28,13 +28,30 @@ const playable = Boolean(url);
       ]}
       aria-label={`Play ${title}`}
     >
-      {v?.poster ? <img src={v.poster} alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" /> : null}
-      <span class="absolute inset-0 bg-[#1c0b22]/10 transition-colors group-hover/frame:bg-[#1c0b22]/25" aria-hidden="true"></span>
-      <span class="relative z-[1] grid h-14 w-14 place-items-center rounded-full border border-white/80 bg-white/90 pl-1 text-lg text-aubergine shadow-xl transition-transform group-hover/frame:scale-110" aria-hidden="true">▶</span>
-      <span class="absolute bottom-3 left-3 rounded-full border border-white/30 bg-[#1b1021]/40 px-3 py-1.5 text-[10px] font-bold text-white backdrop-blur-sm">
+      {v?.poster ? (
+        <img
+          src={v.poster}
+          alt=""
+          loading="lazy"
+          class="absolute inset-0 h-full w-full object-cover"
+        />
+      ) : null}
+      <span
+        class="absolute inset-0 bg-[#1c0b22]/10 transition-colors group-hover/frame:bg-[#1c0b22]/25"
+        aria-hidden="true"
+      ></span>
+      <span
+        class="relative z-[1] grid h-14 w-14 place-items-center rounded-full border border-white/80 bg-white/90 pl-1 text-lg text-aubergine shadow-xl transition-transform group-hover/frame:scale-110"
+        aria-hidden="true"
+      >
+        ▶
+      </span>
+      <span class="absolute bottom-3 left-3 rounded-full border border-white/30 bg-[#1b1021]/40 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-sm">
         {portrait ? "Portrait video" : "Watch story"}
       </span>
     </button>
-    {v?.caption ? <figcaption class="mt-2 text-[10px] leading-[1.4] text-aubergine/65">{v.caption}</figcaption> : null}
+    {v?.caption ? (
+      <figcaption class="mt-2 text-xs leading-[1.4] text-aubergine/65">{v.caption}</figcaption>
+    ) : null}
   </figure>
 ) : null}

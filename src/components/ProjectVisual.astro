@@ -15,13 +15,19 @@ const localVideoFile = localVideoPath
   : "";
 const hasLocalVideo = Boolean(localVideoFile && existsSync(localVideoFile));
 const artStyles = {
-  detailing: "bg-[radial-gradient(ellipse_at_70%_20%,rgba(224,93,68,.55),transparent_32%),linear-gradient(145deg,#201a25_0%,#4b2a43_56%,#17121c_100%)]",
-  interiors: "bg-[radial-gradient(ellipse_at_76%_8%,#f6d9ae_0%,transparent_33%),linear-gradient(135deg,#f1e7d9,#d6c1b2_54%,#826b66)]",
-  creative: "bg-[radial-gradient(ellipse_at_78%_20%,#bd82cb_0%,transparent_34%),linear-gradient(145deg,#3f1949,#6e3e7a_58%,#24112c)]",
-  photography: "bg-[radial-gradient(ellipse_at_18%_18%,#f4d9bd_0%,transparent_34%),linear-gradient(135deg,#eee4d8,#d7c4b4_56%,#795b5b)]",
+  detailing:
+    "bg-[radial-gradient(ellipse_at_70%_20%,rgba(224,93,68,.55),transparent_32%),linear-gradient(145deg,#201a25_0%,#4b2a43_56%,#17121c_100%)]",
+  interiors:
+    "bg-[radial-gradient(ellipse_at_76%_8%,#f6d9ae_0%,transparent_33%),linear-gradient(135deg,#f1e7d9,#d6c1b2_54%,#826b66)]",
+  creative:
+    "bg-[radial-gradient(ellipse_at_78%_20%,#bd82cb_0%,transparent_34%),linear-gradient(145deg,#3f1949,#6e3e7a_58%,#24112c)]",
+  photography:
+    "bg-[radial-gradient(ellipse_at_18%_18%,#f4d9bd_0%,transparent_34%),linear-gradient(135deg,#eee4d8,#d7c4b4_56%,#795b5b)]",
   cafe: "bg-[radial-gradient(ellipse_at_75%_16%,#f5c978_0%,transparent_32%),linear-gradient(145deg,#43263f,#8a5c66_55%,#25132c)]",
-  maternity: "bg-[radial-gradient(ellipse_at_70%_18%,#f2c7d6_0%,transparent_35%),linear-gradient(145deg,#ead6df,#b986a2_55%,#55334f)]",
-  "smart-home": "bg-[radial-gradient(ellipse_at_78%_10%,#f5d5aa_0%,transparent_35%),linear-gradient(135deg,#f2e9dd,#c6b3a4_58%,#594650)]",
+  maternity:
+    "bg-[radial-gradient(ellipse_at_70%_18%,#f2c7d6_0%,transparent_35%),linear-gradient(145deg,#ead6df,#b986a2_55%,#55334f)]",
+  "smart-home":
+    "bg-[radial-gradient(ellipse_at_78%_10%,#f5d5aa_0%,transparent_35%),linear-gradient(135deg,#f2e9dd,#c6b3a4_58%,#594650)]",
   mvr: "bg-[radial-gradient(circle_at_50%_45%,#b88cca_0%,#67416f_31%,#2b1030_75%)]",
 } as const;
 const artStyle = artStyles[item.artwork] ?? artStyles.creative;
@@ -29,60 +35,227 @@ const portrait = item.ratio === "portrait";
 const playable = item.mediaType !== "profile";
 ---
 
-<div class:list={["group/visual relative isolate mx-auto min-w-0 w-full overflow-hidden rounded-[13px] sm:rounded-[16px]", portrait ? "aspect-[9/16] max-h-[min(76svh,520px)] max-w-[270px]" : "aspect-[4/3]"]}>
+<div
+  class:list={[
+    "group/visual relative isolate mx-auto min-w-0 w-full overflow-hidden rounded-[13px] sm:rounded-[16px]",
+    portrait ? "aspect-[9/16] max-h-[min(76svh,520px)] max-w-[270px]" : "aspect-[4/3]",
+  ]}
+>
   {hasLocalVideo ? (
-    <video
-      class="absolute inset-0 z-[4] h-full w-full bg-[#180c1d] object-cover"
-      controls
-      playsinline
-      preload="none"
-      poster={item.poster}
-      aria-label={`${item.title} vertical Reel`}
-      controlslist="nodownload noplaybackrate"
+    <div
+      class="reel absolute inset-0 z-[4] overflow-hidden bg-[#180c1d] text-white"
+      data-reel
+      data-state="paused"
+      data-muted="false"
+      data-title={item.title}
     >
-      <source src={item.mediaUrl} type="video/mp4" />
-      Your browser does not support the video element.
-    </video>
+      <video
+        class="h-full w-full object-cover"
+        width="720"
+        height="1280"
+        playsinline
+        loop
+        preload="none"
+        poster={item.poster}
+        aria-label={`${item.title} — vertical reel`}
+        data-reel-video
+        disablepictureinpicture
+      >
+        <source src={item.mediaUrl} type="video/mp4" />
+      </video>
+      <div class="absolute inset-0 z-[1] cursor-pointer" data-vc-toggle aria-hidden="true"></div>
+      {item.duration ? (
+        <span
+          data-vc-chip
+          class="pointer-events-none absolute left-3 top-3 z-[2] rounded-full bg-[#1b1021]/55 px-2.5 py-1 text-xs font-bold text-white backdrop-blur-sm transition-opacity duration-200"
+        >
+          Reel · {item.duration}
+        </span>
+      ) : null}
+      <span
+        data-vc-center
+        class="pointer-events-none absolute left-1/2 top-1/2 z-[2] grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/70 bg-white/90 pl-1 text-aubergine shadow-[0_8px_24px_rgba(0,0,0,.25)] transition-transform duration-200 group-hover/visual:scale-105"
+        aria-hidden="true"
+      >
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />
+        </svg>
+      </span>
+      <svg
+        data-vc-spinner
+        class="pointer-events-none absolute left-1/2 top-1/2 z-[2] -ml-5 -mt-5"
+        width="40"
+        height="40"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#fff"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="9" stroke-opacity=".3" />
+        <path d="M21 12a9 9 0 0 0-9-9" />
+      </svg>
+      <p
+        data-vc-error
+        class="absolute inset-x-4 top-1/2 z-[2] hidden -translate-y-1/2 text-center text-sm leading-relaxed text-white/85"
+      >
+        This video couldn’t load. Please check your connection and try again.
+      </p>
+      <div
+        data-vc-bar
+        class="absolute inset-x-0 bottom-0 z-[3] flex items-center gap-0.5 bg-gradient-to-t from-[#120716]/80 via-[#120716]/40 to-transparent px-1.5 pb-1.5 pt-10 focus-within:!opacity-100"
+      >
+        <button
+          type="button"
+          data-vc-play
+          class="grid h-11 w-11 shrink-0 place-items-center rounded-full text-white transition-colors hover:bg-white/15"
+          aria-label={`Play ${item.title}`}
+        >
+          <svg
+            data-vc-icon="play"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />
+          </svg>
+          <svg
+            data-vc-icon="pause"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <rect x="6" y="5" width="4.5" height="14" rx="1.2" />
+            <rect x="13.5" y="5" width="4.5" height="14" rx="1.2" />
+          </svg>
+        </button>
+        <input
+          type="range"
+          class="reel-range"
+          data-vc-seek
+          min="0"
+          max="1000"
+          step="1"
+          value="0"
+          aria-label={`Seek ${item.title}`}
+        />
+        <button
+          type="button"
+          data-vc-mute
+          class="grid h-11 w-11 shrink-0 place-items-center rounded-full text-white transition-colors hover:bg-white/15"
+          aria-label="Mute"
+          aria-pressed="false"
+        >
+          <svg
+            data-vc-icon="sound"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor" />
+            <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" />
+          </svg>
+          <svg
+            data-vc-icon="muted"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor" />
+            <path d="m16 9.5 5 5M21 9.5l-5 5" />
+          </svg>
+        </button>
+      </div>
+    </div>
   ) : null}
-  <div class:list={["absolute inset-0 overflow-hidden transition-transform duration-500 group-hover/visual:scale-[1.025]", artStyle]} aria-hidden="true">
-    {item.artwork === "detailing" ? (
+  <div
+    class:list={[
+      "absolute inset-0 overflow-hidden transition-transform duration-500 group-hover/visual:scale-[1.025]",
+      artStyle,
+    ]}
+    aria-hidden="true"
+  >
+    {hasLocalVideo ? null : item.artwork === "detailing" ? (
       <>
         <div class="absolute inset-x-[12%] bottom-[18%] h-px bg-white/40"></div>
         <div class="absolute left-[15%] top-[20%] h-[36%] w-px rotate-[18deg] bg-white/25"></div>
         <div class="absolute right-[20%] top-[12%] h-[56%] w-px rotate-[-20deg] bg-white/25"></div>
-        <div class="absolute left-[12%] top-[18%] font-display text-[clamp(3.8rem,8vw,7rem)] font-bold tracking-[-.08em] text-white/90">XSR</div>
-        <div class="absolute bottom-[24%] right-[12%] rounded-full border border-white/40 px-3 py-1 text-[9px] font-bold uppercase tracking-[.18em] text-white/85">Paint protection</div>
+        <div class="absolute left-[12%] top-[18%] font-display text-[clamp(3.8rem,8vw,7rem)] font-bold tracking-[-.08em] text-white/90">
+          XSR
+        </div>
+        <div class="absolute bottom-[24%] right-[12%] rounded-full border border-white/40 px-3 py-1 text-[11px] font-bold uppercase tracking-[.18em] text-white/85">
+          Paint protection
+        </div>
         <div class="absolute bottom-[15%] left-[13%] h-2 w-[72%] rounded-full bg-black/35 blur-md"></div>
       </>
     ) : item.artwork === "smart-home" ? (
       <>
         <div class="absolute inset-[12%_14%_10%] rounded-t-[48%] border border-[#fff8ed]/70 bg-[#f9f1e7]/25 shadow-[inset_0_0_50px_rgba(255,255,255,.25)]"></div>
         <div class="absolute bottom-[10%] left-[16%] h-[43%] w-[68%] rounded-t-[48%] bg-[linear-gradient(90deg,#80665e,#c4a28b_50%,#765b57)] shadow-[0_18px_24px_rgba(54,35,31,.18)]"></div>
-        {item.logo ? <div class="absolute left-1/2 top-1/2 grid w-[58%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-md bg-white/95 p-3 shadow-[0_12px_28px_rgba(48,31,25,.15)]"><Image src={item.logo} alt={`${item.company ?? item.title} logo`} class="h-auto max-h-[104px] w-full object-contain" /></div> : null}
-        <span class="absolute bottom-[5%] left-0 right-0 text-center font-hand text-2xl text-white/90">Spaces with a point of view.</span>
+        {item.logo ? (
+          <div class="absolute left-1/2 top-1/2 grid w-[58%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-md bg-white/95 p-3 shadow-[0_12px_28px_rgba(48,31,25,.15)]">
+            <Image
+              src={item.logo}
+              alt={`${item.company ?? item.title} logo`}
+              class="h-auto max-h-[104px] w-full object-contain"
+            />
+          </div>
+        ) : null}
+        <span class="absolute bottom-[5%] left-0 right-0 text-center font-hand text-2xl text-white/90">
+          Spaces with a point of view.
+        </span>
       </>
     ) : item.artwork === "cafe" ? (
       <>
         <div class="absolute left-[13%] top-[17%] h-[42%] w-[74%] rounded-[50%] border border-[#ffe7c2]/50 bg-[#f7cf92]/10"></div>
         <div class="absolute left-[27%] top-[27%] h-[25%] w-[46%] rounded-[50%] border-[10px] border-[#f4d6a9]/75 bg-[#523247] shadow-[0_18px_25px_rgba(17,7,20,.26)]"></div>
         <div class="absolute left-[39%] top-[34%] h-[11%] w-[22%] rounded-[50%] bg-[#e3b38b]"></div>
-        <div class="absolute bottom-[17%] left-[12%] font-display text-4xl italic text-[#fff0d7]">Food, in frame.</div>
-        <div class="absolute bottom-[11%] right-[12%] text-[9px] font-bold uppercase tracking-[.2em] text-[#ffe5bf]">Short-form film</div>
+        <div class="absolute bottom-[17%] left-[12%] font-display text-4xl italic text-[#fff0d7]">
+          Food, in frame.
+        </div>
+        <div class="absolute bottom-[11%] right-[12%] text-[11px] font-bold uppercase tracking-[.2em] text-[#ffe5bf]">
+          Short-form film
+        </div>
       </>
     ) : item.artwork === "maternity" ? (
       <>
         <div class="absolute inset-[9%_16%_11%] rounded-t-[48%] border border-white/55 bg-white/10"></div>
         <div class="absolute left-[27%] top-[20%] h-[38%] w-[46%] rounded-t-[48%] border border-[#fff4f4]/60 bg-[#f7e8ed]/20"></div>
         <div class="absolute left-1/2 top-[29%] h-[26%] w-[20%] -translate-x-1/2 rounded-[50%] border border-white/75"></div>
-        <div class="absolute bottom-[17%] left-0 right-0 text-center font-display text-4xl font-semibold text-white">oh my baby</div>
-        <div class="absolute bottom-[11%] left-0 right-0 text-center font-hand text-xl text-white/85">little moments, forever</div>
+        <div class="absolute bottom-[17%] left-0 right-0 text-center font-display text-4xl font-semibold text-white">
+          oh my baby
+        </div>
+        <div class="absolute bottom-[11%] left-0 right-0 text-center font-hand text-xl text-white/85">
+          little moments, forever
+        </div>
       </>
     ) : item.artwork === "mvr" ? (
       <>
         <div class="absolute left-1/2 top-1/2 h-[54%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/55 bg-white/[.06] shadow-[0_0_0_14px_rgba(255,255,255,.05),0_0_0_30px_rgba(255,255,255,.035)]"></div>
         <div class="absolute left-1/2 top-1/2 h-[27%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border-[10px] border-[#e6c6eb]/85 bg-[radial-gradient(circle_at_35%_35%,#f8e7fc,#80548d_55%,#2b1030)]"></div>
-        <div class="absolute bottom-[12%] left-0 right-0 text-center font-display text-3xl font-bold tracking-[.08em] text-white">In focus.</div>
-        <div class="absolute bottom-[7%] left-0 right-0 text-center text-[8px] font-bold uppercase tracking-[.25em] text-white/70">Photography</div>
+        <div class="absolute bottom-[12%] left-0 right-0 text-center font-display text-3xl font-bold tracking-[.08em] text-white">
+          In focus.
+        </div>
+        <div class="absolute bottom-[7%] left-0 right-0 text-center text-[10px] font-bold uppercase tracking-[.25em] text-white/70">
+          Photography
+        </div>
       </>
     ) : item.artwork === "interiors" ? (
       <>
@@ -92,22 +265,41 @@ const playable = item.mediaType !== "profile";
     ) : item.artwork === "creative" ? (
       <>
         <div class="absolute -right-[6%] top-[10%] h-[75%] w-[54%] rotate-[13deg] rounded-[24px] border border-white/35 bg-[linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.03))] shadow-[0_20px_35px_rgba(20,7,25,.24)]"></div>
-        <div class="absolute left-[12%] top-[22%] font-display text-[clamp(2.8rem,6vw,5.5rem)] font-semibold leading-[.85] tracking-[-.06em] text-white">MAKE<br /><em class="font-normal">IT</em><br />MATTER.</div>
+        <div class="absolute left-[12%] top-[22%] font-display text-[clamp(2.8rem,6vw,5.5rem)] font-semibold leading-[.85] tracking-[-.06em] text-white">
+          MAKE
+          <br />
+          <em class="font-normal">IT</em>
+          <br />
+          MATTER.
+        </div>
       </>
     ) : (
       <>
         <div class="absolute left-[12%] top-[16%] h-[62%] w-[76%] rotate-[-7deg] rounded-[8px] border border-white/55 bg-[#fffaf1]/75 shadow-[0_18px_30px_rgba(64,38,33,.15)]"></div>
         <div class="absolute left-[19%] top-[24%] h-[50%] w-[62%] rotate-[5deg] rounded-[5px] border border-white/40 bg-[linear-gradient(145deg,#8c6c75,#3d2842)]"></div>
-        <div class="absolute bottom-[17%] left-[12%] font-hand text-3xl text-white">Look closer.</div>
+        <div class="absolute bottom-[17%] left-[12%] font-hand text-3xl text-white">
+          Look closer.
+        </div>
       </>
     )}
   </div>
-  {!hasLocalVideo ? <div class="absolute inset-0 bg-gradient-to-t from-[#190d1e]/65 via-transparent to-[#190d1e]/5" aria-hidden="true"></div> : null}
+  {!hasLocalVideo ? (
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-[#190d1e]/65 via-transparent to-[#190d1e]/5"
+      aria-hidden="true"
+    ></div>
+  ) : null}
   {!hasLocalVideo ? (
     <>
       <div class="absolute left-3 top-3 z-[2] flex items-center gap-2">
-        <span class="rounded-full border border-white/35 bg-[#1f1028]/35 px-3 py-1 text-[9px] font-bold uppercase tracking-[.16em] text-white backdrop-blur-sm">{item.kind}</span>
-        {playable ? <span class="rounded-full bg-white/90 px-2.5 py-1 text-[9px] font-bold text-aubergine">Watch</span> : null}
+        <span class="rounded-full border border-white/35 bg-[#1f1028]/35 px-3 py-1 text-[11px] font-bold uppercase tracking-[.16em] text-white backdrop-blur-sm">
+          {item.kind}
+        </span>
+        {playable ? (
+          <span class="rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold text-aubergine">
+            Watch
+          </span>
+        ) : null}
       </div>
       {playable ? (
         <button
@@ -120,13 +312,27 @@ const playable = item.mediaType !== "profile";
           class="absolute inset-0 z-[3] grid place-items-center text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-5px] focus-visible:outline-white"
           aria-label={`Open ${item.title}`}
         >
-          <span class="grid h-[58px] w-[58px] place-items-center rounded-full border border-white/70 bg-white/90 pl-1 text-xl text-aubergine shadow-[0_8px_24px_rgba(0,0,0,.2)] transition duration-200 group-hover/visual:scale-110 group-hover/visual:bg-white">▶</span>
-          <span class="absolute bottom-3 right-3 rounded-full border border-white/30 bg-[#1b1021]/35 px-3 py-1.5 text-[10px] font-bold text-white backdrop-blur-sm">{item.mediaType === "instagram" ? "Watch on Instagram ↗" : "View portfolio ↗"}</span>
+          <span class="grid h-[58px] w-[58px] place-items-center rounded-full border border-white/70 bg-white/90 pl-1 text-xl text-aubergine shadow-[0_8px_24px_rgba(0,0,0,.2)] transition duration-200 group-hover/visual:scale-110 group-hover/visual:bg-white">
+            ▶
+          </span>
+          <span class="absolute bottom-3 right-3 rounded-full border border-white/30 bg-[#1b1021]/35 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-sm">
+            {item.mediaType === "instagram" ? "Watch on Instagram ↗" : "View portfolio ↗"}
+          </span>
         </button>
       ) : (
-        <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" class="absolute inset-0 z-[3] grid place-items-center" aria-label={`View ${item.title} on Instagram`}>
-          <span class="grid h-[58px] w-[58px] place-items-center rounded-full border border-white/70 bg-white/90 text-xl text-aubergine shadow-[0_8px_24px_rgba(0,0,0,.2)] transition duration-200 group-hover/visual:scale-110">↗</span>
-          <span class="absolute bottom-3 right-3 rounded-full border border-white/30 bg-[#1b1021]/35 px-3 py-1.5 text-[10px] font-bold text-white backdrop-blur-sm">View portfolio ↗</span>
+        <a
+          href={item.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="absolute inset-0 z-[3] grid place-items-center"
+          aria-label={`View ${item.title} on Instagram`}
+        >
+          <span class="grid h-[58px] w-[58px] place-items-center rounded-full border border-white/70 bg-white/90 text-xl text-aubergine shadow-[0_8px_24px_rgba(0,0,0,.2)] transition duration-200 group-hover/visual:scale-110">
+            ↗
+          </span>
+          <span class="absolute bottom-3 right-3 rounded-full border border-white/30 bg-[#1b1021]/35 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-sm">
+            View portfolio ↗
+          </span>
         </a>
       )}
     </>

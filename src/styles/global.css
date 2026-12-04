@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* Self-hosted fonts: no third-party round trips, latin subsets only download when used. */
+@import "@fontsource-variable/fraunces/opsz.css";
+@import "@fontsource-variable/fraunces/opsz-italic.css";
+@import "@fontsource-variable/dm-sans/wght.css";
+@import "@fontsource/caveat/latin-500.css";
+
 /* Twisma design tokens. Tailwind v4 generates the matching utility classes. */
 @theme {
   --color-aubergine: #2b1030;
@@ -17,8 +23,8 @@
   --color-mint: #c9e5d5;
   --color-sky: #c9dfef;
   --color-rose: #e9bdd2;
-  --font-display: Fraunces, Georgia, serif;
-  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Fraunces, Georgia, serif;
+  --font-sans: "DM Sans Variable", "DM Sans", system-ui, sans-serif;
   --font-hand: Caveat, cursive;
 }
 
@@ -109,7 +115,7 @@
 
 .rise {
   opacity: 0;
-  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
   animation-delay: var(--d, 0ms);
 }
 
@@ -484,4 +490,128 @@ html.menu-open [data-site-header] {
 button,
 a {
   touch-action: manipulation;
+}
+
+/* ---------- Reel player ---------- */
+.reel [data-vc-bar] {
+  transition: opacity 0.25s ease;
+}
+
+.reel[data-state="playing"][data-idle="true"] [data-vc-bar],
+.reel[data-state="playing"][data-idle="true"] [data-vc-chip] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.reel [data-vc-center] {
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.reel[data-state="playing"] [data-vc-center] {
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+.reel[data-state="playing"] [data-vc-icon="play"],
+.reel:not([data-state="playing"]) [data-vc-icon="pause"] {
+  display: none;
+}
+
+.reel[data-muted="false"] [data-vc-icon="muted"],
+.reel[data-muted="true"] [data-vc-icon="sound"] {
+  display: none;
+}
+
+.reel[data-loading="true"] [data-vc-spinner] {
+  display: block;
+}
+
+.reel[data-loading="true"] [data-vc-center] {
+  opacity: 0;
+}
+
+.reel[data-state="playing"] [data-vc-chip] {
+  opacity: 0;
+}
+
+.reel[data-error="true"] [data-vc-error] {
+  display: block;
+}
+
+.reel[data-error="true"] [data-vc-bar],
+.reel[data-error="true"] [data-vc-center] {
+  display: none;
+}
+
+[data-vc-spinner] {
+  display: none;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.reel-range {
+  --p: 0%;
+  height: 28px;
+  min-width: 0;
+  flex: 1;
+  cursor: pointer;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.reel-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #fff var(--p), rgba(255, 255, 255, 0.32) var(--p));
+}
+
+.reel-range::-moz-range-track {
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.reel-range::-moz-range-progress {
+  height: 4px;
+  border-radius: 99px;
+  background: #fff;
+}
+
+.reel-range::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.reel-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+
+.reel-range:focus-visible {
+  outline-color: #f2d78a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-vc-spinner] {
+    animation-duration: 2s;
+  }
 }

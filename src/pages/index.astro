@@ -13,9 +13,32 @@ import Faq from "../components/Faq.astro";
 import Contact from "../components/Contact.astro";
 import MobileBar from "../components/MobileBar.astro";
 import { contact, stories } from "../data";
+import frauncesRoman from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url";
+import frauncesItalic from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-italic.woff2?url";
+import dmSans from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url";
 const title = "Twisma — Brand, content and marketing under one roof";
 const description =
   "Twisma brings brand strategy, pricing, branding, photography, videography, advertising and marketing together for growing businesses.";
+const canonical = Astro.site ? new URL("/", Astro.site).href : undefined;
+const ogImage = Astro.site ? new URL("/og-image.jpg", Astro.site).href : "/og-image.png";
+const ogDescription =
+  "One creative partner for your brand — from strategy and identity to content, campaigns and growth.";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Twisma",
+  description,
+  email: contact.email,
+  telephone: contact.phoneDisplay,
+  areaServed: "IN",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Chennai",
+    addressRegion: "Tamil Nadu",
+    addressCountry: "IN",
+  },
+  ...(canonical ? { url: canonical } : {}),
+};
 const social = Object.entries(contact.social).filter(([, href]) => href && href !== "#");
 ---
 
@@ -30,19 +53,24 @@ const social = Object.entries(contact.social).filter(([, href]) => href && href 
     <meta name="description" content={description} />
     <meta name="theme-color" content="#2b1030" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Twisma" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content={title} />
-    <meta
-      property="og:description"
-      content="One creative partner for your brand — from strategy and identity to content, campaigns and growth."
-    />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    {canonical ? <link rel="canonical" href={canonical} /> : null}
     <title>{title}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600;1,9..144,700&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Fonts are self-hosted; preload only the faces used above the fold. -->
+    <link rel="preload" href={frauncesRoman} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={frauncesItalic} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={dmSans} as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
     <Header />
@@ -65,41 +93,43 @@ const social = Object.entries(contact.social).filter(([, href]) => href && href 
           class="inline-flex items-center gap-2.5 font-display text-[28px] font-extrabold tracking-[-.06em] md:text-[30px]"
           aria-label="Twisma home"
         >
-          <span>twisma<span class="text-[#a95dc0]">.</span></span>
+          <span>
+            twisma<span class="text-[#a95dc0]">.</span>
+          </span>
         </a>
-        <p class="col-span-2 row-start-2 max-w-[380px] text-[11px] leading-relaxed text-[#756b78] md:col-span-1 md:row-auto md:max-w-[280px]">
+        <p class="col-span-2 row-start-2 max-w-[380px] text-[13px] leading-relaxed text-[#756b78] md:col-span-1 md:row-auto md:max-w-[280px]">
           One creative partner for your brand — from strategy and branding to content, campaigns and
           growth.
         </p>
         <nav
-          class="col-span-2 row-start-3 flex flex-wrap gap-x-[18px] gap-y-[13px] text-[10px] font-bold text-[#5a4b60] md:col-span-1 md:row-auto md:gap-x-4 md:gap-y-2.5"
+          class="col-span-2 row-start-3 flex flex-wrap gap-x-[18px] gap-y-[13px] text-xs font-bold text-[#5a4b60] md:col-span-1 md:row-auto md:gap-x-4 md:gap-y-2.5"
           aria-label="Footer navigation"
         >
-          <a class="hover:text-[#a65bc0]" href="#about">
+          <a class="py-1 hover:text-[#a65bc0]" href="#about">
             About
           </a>
-          <a class="hover:text-[#a65bc0]" href="#services">
+          <a class="py-1 hover:text-[#a65bc0]" href="#services">
             Services
           </a>
-          <a class="hover:text-[#a65bc0]" href="#work">
+          <a class="py-1 hover:text-[#a65bc0]" href="#work">
             Our work
           </a>
           {stories.length > 0 ? (
-            <a class="hover:text-[#a65bc0]" href="#stories">
+            <a class="py-1 hover:text-[#a65bc0]" href="#stories">
               Testimonials
             </a>
           ) : null}
-          <a class="hover:text-[#a65bc0]" href="#process">
+          <a class="py-1 hover:text-[#a65bc0]" href="#process">
             Process
           </a>
-          <a class="hover:text-[#a65bc0]" href="#faq">
+          <a class="py-1 hover:text-[#a65bc0]" href="#faq">
             FAQs
           </a>
         </nav>
         <div class="col-span-2 row-start-4 flex justify-self-start gap-2 md:col-span-1 md:row-auto md:justify-self-end">
           {social.map(([label, href]) => (
             <a
-              class="grid h-[34px] w-[34px] place-items-center rounded-full border border-aubergine/20 text-aubergine transition hover:bg-aubergine hover:text-white"
+              class="grid h-11 w-11 place-items-center rounded-full border border-aubergine/20 text-aubergine transition hover:bg-aubergine hover:text-white"
               href={href}
               target="_blank"
               rel="noreferrer"
@@ -112,7 +142,7 @@ const social = Object.entries(contact.social).filter(([, href]) => href && href 
           ))}
         </div>
       </div>
-      <div class="flex flex-wrap justify-between gap-[18px] border-t border-aubergine/10 px-5 py-[13px] pb-[max(88px,calc(72px+env(safe-area-inset-bottom)))] text-[9px] text-[#766c79] sm:px-7 md:px-10 md:pb-[13px]">
+      <div class="flex flex-wrap justify-between gap-[18px] border-t border-aubergine/10 px-5 py-[13px] pb-[max(88px,calc(72px+env(safe-area-inset-bottom)))] text-xs text-[#766c79] sm:px-7 md:px-10 md:pb-[13px]">
         <span>© {new Date().getFullYear()} Twisma. All rights reserved.</span>
         <span class="hidden sm:inline">{contact.city}</span>
         <a class="font-extrabold text-aubergine" href="#top">

@@ -7,7 +7,9 @@ const paths = {
   shop: "M4 9 5.5 4h13L20 9M4 9h16M4 9v11h16V9M9 20v-6h6v6",
 } as const;
 type IconName = keyof typeof paths;
-interface Props { name?: IconName; }
+interface Props {
+  name?: IconName;
+}
 const { name = "layers" } = Astro.props as Props;
 ---
 

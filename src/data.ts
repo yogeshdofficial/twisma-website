@@ -114,11 +114,12 @@ export const workFilters = ["All", "Video", "Branding", "Photography"] as const;
 export const work: WorkItem[] = [
   {
     id: "cafexo-chennai",
-    title: "Cafexo — Dessert film",
+    title: "Tiramisu reel for Cafexo",
     kind: "Video",
     note: "Food and beverage · Short-form video",
     description:
-      "A vertical dessert reel following the preparation and presentation of Cafexo’s tiramisu.",
+      "A behind-the-scenes look at Cafexo's signature tiramisu, capturing every layer, detail and finishing touch in a film made for Instagram.",
+    duration: "0:37",
     mediaType: "video",
     mediaUrl: "/videos/cafexo_chennai.mp4",
     poster: cafePoster.src,
@@ -128,11 +129,12 @@ export const work: WorkItem[] = [
   },
   {
     id: "decode-detailing-studio",
-    title: "Yamaha XSR155 — Paint protection",
+    title: "Yamaha XSR155 paint protection",
     kind: "Video",
     note: "Automotive · Detailing and PPF",
     description:
-      "A red Yamaha XSR155 finished with Saint-Gobain Norshield paint-protection film, shown through close-up detailing shots.",
+      "A detailed visual showcase of a red Yamaha XSR155, highlighting its finish, craftsmanship and the precision behind its paint protection treatment.",
+    duration: "0:27",
     mediaType: "video",
     mediaUrl: "/videos/decode_detailing_studio.mp4",
     poster: detailingPoster.src,
@@ -147,7 +149,8 @@ export const work: WorkItem[] = [
     kind: "Video",
     note: "Photography · Maternity and family",
     description:
-      "A portrait-led film capturing a maternity session and intimate family moments in a traditional setting.",
+      "An intimate portrait film celebrating motherhood, capturing the quiet emotions, personal details and beautiful moments of a maternity session.",
+    duration: "0:56",
     mediaType: "video",
     mediaUrl: "/videos/ohmybaby_photography.mp4",
     poster: ohmybabyPoster.src,
@@ -159,9 +162,9 @@ export const work: WorkItem[] = [
     id: "smart-home-interiors",
     title: "Smart Home Interiors",
     kind: "Branding",
-    note: "Interior design · Brand identity",
+    note: "Interior design · Branding",
     description:
-      "A visual feature for an interiors brand, paired with the supplied Smart Home Interiors identity.",
+      "A reel feature for an interior design brand, shown alongside the Smart Home Interiors identity.",
     mediaType: "instagram",
     sourceUrl: "https://www.instagram.com/reel/DeO4o1pBona/",
     ratio: "landscape",
@@ -174,8 +177,7 @@ export const work: WorkItem[] = [
     title: "MVR Photography",
     kind: "Photography",
     note: "Photography · Visual storytelling",
-    description:
-      "Explore the MVR Photography portfolio and its approach to visual storytelling.",
+    description: "A look at MVR Photography’s portfolio and its approach to visual storytelling.",
     mediaType: "profile",
     ratio: "landscape",
     artwork: "mvr",
@@ -186,27 +188,27 @@ export const work: WorkItem[] = [
 
 export const faqs = [
   [
-    "We are just starting out. Is it too early to talk?",
-    "No. The early stage is a good time to think through positioning, pricing, identity and the first content a business will need.",
+    "We’re just starting out. Is it too early to talk?",
+    "Not at all. The early stage is the best time to settle your positioning, pricing and identity, and to plan the first content you’ll need.",
   ],
   [
     "Do I have to use every service?",
-    "Not at all. You can choose one service or bring several together. The scope should fit what your business needs.",
+    "No. Choose a single service or combine several. We scope the work around what your business needs.",
   ],
   [
     "How does pricing work?",
-    "Pricing depends on the scope, deliverables and timeline. After understanding the brief, Twisma can outline the work and quote before anything begins.",
+    "Pricing depends on scope, deliverables and timeline. Once we understand your brief, we send a clear quote before any work begins.",
   ],
   [
     "Who owns the photos, videos and designs?",
-    "Ownership and handover should be agreed in the project scope, including the final files and any third-party assets or licences.",
+    "Ownership and the handover of final files are agreed upfront in the project scope, including any third-party assets or licences.",
   ],
   [
     "Do you only work with businesses in Chennai?",
-    "The business is based in Chennai. Some services can be delivered remotely; production and on-location work depend on the project.",
+    "We’re based in Chennai and work with brands anywhere. Many services can be delivered remotely; on-location production depends on the project.",
   ],
   [
     "How soon will I hear back?",
-    "Send an enquiry with a little context about your business and what you need. The team can follow up to understand the project and next steps.",
+    "Send an enquiry with a little context about your business and what you need. We’ll follow up to talk through the project and next steps.",
   ],
 ];
