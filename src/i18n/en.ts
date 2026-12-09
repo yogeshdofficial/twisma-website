@@ -164,7 +164,7 @@ export const en = {
     previous: "Previous project",
     next: "Next project",
     position: "{current} of {total}",
-    brands: "Brands we’ve worked with",
+    brands: "Some of the brands we’ve worked with",
     ctaLine: "Have a project in mind? Share the rough idea and we’ll help shape it.",
     viewSource: "View on Instagram",
     pending: "Video coming soon",

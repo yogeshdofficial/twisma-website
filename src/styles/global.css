@@ -702,3 +702,11 @@ html[lang="ta"] li {
     display: none;
   }
 }
+
+
+/* Hide video seekbar on mobile */
+@media (max-width: 767px) {
+  .reel [data-vc-seek] {
+    display: none !important;
+  }
+}
