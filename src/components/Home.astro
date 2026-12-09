@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import About from "./About.astro";
+import Contact from "./Contact.astro";
+import Faq from "./Faq.astro";
+import Hero from "./Hero.astro";
+import Marquee from "./Marquee.astro";
+import Process from "./Process.astro";
+import Services from "./Services.astro";
+import Stories from "./Stories.astro";
+import Why from "./Why.astro";
+import Work from "./Work.astro";
+import { stories } from "../data";
+---
+
+<Base>
+  <Hero />
+  <Work />
+  <Marquee />
+  <About />
+  <Services />
+  <Why />
+  {stories.length > 0 ? <Stories /> : null}
+  <Process />
+  <Faq />
+  <Contact />
+</Base>

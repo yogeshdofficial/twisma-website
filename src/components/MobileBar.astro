@@ -1,0 +1,40 @@
+---
+import { contact } from "../data";
+import { getDict, getLocale } from "../i18n";
+import Icon from "./Icon.astro";
+
+const t = getDict(getLocale(Astro.currentLocale));
+const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(t.contact.waDefault)}`;
+---
+
+<div
+  data-mobile-bar
+  aria-hidden="true"
+  inert
+  class="fixed inset-x-0 bottom-0 z-30 flex translate-y-full gap-2 bg-ivory/95 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_24px_rgba(43,16,48,.12)] backdrop-blur transition-transform duration-300 md:hidden"
+>
+  <a
+    class="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#1a6b44] text-sm font-bold text-white"
+    href={wa}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <Icon name="whatsapp" size={18} />
+    {t.mobileBar.whatsapp}
+    <span class="sr-only">({t.a11y.newTab})</span>
+  </a>
+  <a
+    class="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full border border-aubergine/40 text-sm font-bold text-aubergine"
+    href={`tel:${contact.phoneHref}`}
+  >
+    <Icon name="phone" size={18} />
+    {t.mobileBar.call}
+  </a>
+  <a
+    class="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-aubergine text-sm font-bold text-ivory"
+    href="#contact"
+  >
+    <Icon name="mail" size={18} />
+    {t.mobileBar.enquire}
+  </a>
+</div>

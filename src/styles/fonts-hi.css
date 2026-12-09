@@ -1,0 +1,4 @@
+/* Loaded only on /hi/ — Devanagari faces download only when Hindi text is rendered. */
+@import "@fontsource-variable/noto-sans-devanagari/wght.css";
+@import "@fontsource-variable/noto-serif-devanagari/wght.css";
+@import "@fontsource/kalam/devanagari-400.css";

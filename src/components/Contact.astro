@@ -1,0 +1,198 @@
+---
+import { contact, formServices } from "../data";
+import { en } from "../i18n/en";
+import { getDict, getLocale } from "../i18n";
+import Arrow from "./Arrow.astro";
+import Button from "./Button.astro";
+import Eyebrow from "./Eyebrow.astro";
+import Field from "./Field.astro";
+import Icon from "./Icon.astro";
+import Stroke from "./Stroke.astro";
+
+const lang = getLocale(Astro.currentLocale);
+const t = getDict(lang);
+const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(t.contact.waDefault)}`;
+const row =
+  "group flex min-h-14 items-center gap-3.5 rounded-xl py-2 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender-bright";
+const iconBox =
+  "grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/[.07] text-lavender-bright transition-colors group-hover:bg-white/15";
+---
+
+<section
+  id="contact"
+  aria-labelledby="contact-h"
+  class="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_95%_5%,#572761_0%,transparent_38%),linear-gradient(120deg,#210b26,#35113d_68%,#27102d)] text-ivory"
+>
+  <div class="relative z-[1] mx-auto grid max-w-7xl gap-9 px-5 py-16 sm:px-7 md:px-10 md:py-20 lg:grid-cols-[1fr_.82fr_1.3fr] lg:gap-10 lg:py-24 max-[767px]:gap-8">
+    <div>
+      <Eyebrow tone="light">{t.contact.eyebrow}</Eyebrow>
+      <h2
+        id="contact-h"
+        class="mt-3 font-display text-4xl font-medium leading-[1.02] !text-ivory sm:text-5xl max-[767px]:text-[clamp(2.35rem,10vw,3.6rem)]"
+      >
+        {t.contact.titleA} <em class="block">{t.contact.titleB}</em>
+      </h2>
+      <p class="mt-5 max-w-sm leading-relaxed text-lavender">{t.contact.lead}</p>
+      <Stroke class="mt-4" color="#e0b8e7" />
+    </div>
+
+    <address class="not-italic text-lavender lg:border-l lg:border-white/20 lg:pl-7">
+      <a class={row} href={wa} target="_blank" rel="noopener noreferrer">
+        <span class={iconBox}>
+          <Icon name="whatsapp" size={22} />
+        </span>
+        <span>
+          <b class="block text-ivory">{t.contact.whatsapp}</b>
+          <small class="block text-[13px] text-lavender/80">
+            {t.contact.whatsappSub}
+            <span class="sr-only"> ({t.a11y.newTab})</span>
+          </small>
+        </span>
+      </a>
+      <a class={row} href={`tel:${contact.phoneHref}`}>
+        <span class={iconBox}>
+          <Icon name="phone" size={22} />
+        </span>
+        <span>
+          <b class="block text-ivory">{contact.phoneDisplay}</b>
+          <small class="block text-[13px] text-lavender/80">{t.contact.callSub}</small>
+        </span>
+      </a>
+      <a class={row} href={`mailto:${contact.email}`}>
+        <span class={iconBox}>
+          <Icon name="mail" size={22} />
+        </span>
+        <span class="min-w-0">
+          <b class="block break-all text-ivory">{contact.email}</b>
+          <small class="block text-[13px] text-lavender/80">{t.contact.emailSub}</small>
+        </span>
+      </a>
+      <p class="flex min-h-14 items-center gap-3.5 py-2">
+        <span class={iconBox}>
+          <Icon name="pin" size={22} />
+        </span>
+        <span>
+          <b class="block text-ivory">{contact.city}</b>
+          <small class="block text-[13px] text-lavender/80">{t.contact.locationSub}</small>
+        </span>
+      </p>
+    </address>
+
+    <form
+      data-contact-form
+      data-email={contact.email}
+      data-wa={`https://wa.me/${contact.whatsapp}`}
+      data-lang={lang}
+      novalidate
+      class="grid content-start gap-4 sm:grid-cols-2"
+      aria-label={t.contact.formLabel}
+    >
+      <Field
+        id="contact-name"
+        name="name"
+        label={t.contact.name}
+        autocomplete="name"
+        required
+        class="max-sm:col-span-full"
+      />
+      <Field
+        id="contact-email"
+        name="email"
+        type="email"
+        inputmode="email"
+        label={t.contact.email}
+        autocomplete="email"
+        required
+        class="max-sm:col-span-full"
+      />
+      <Field
+        id="contact-phone"
+        name="phone"
+        type="tel"
+        inputmode="tel"
+        label={t.contact.phone}
+        optionalText={t.contact.optional}
+        autocomplete="tel"
+        class="max-sm:col-span-full"
+      />
+      <Field
+        as="select"
+        id="contact-service"
+        name="service"
+        label={t.contact.service}
+        class="max-sm:col-span-full"
+      >
+        <option value="">{t.contact.servicePlaceholder}</option>
+        {formServices.map((key) => (
+          <option value={en.offer[key]}>{t.offer[key]}</option>
+        ))}
+        <option value="Not sure yet">{t.contact.notSure}</option>
+      </Field>
+      <Field
+        as="textarea"
+        id="contact-message"
+        name="message"
+        rows={4}
+        label={t.contact.message}
+        optionalText={t.contact.optional}
+        placeholder={t.contact.messagePlaceholder}
+        class="col-span-full"
+      />
+
+      <p
+        data-form-error
+        role="alert"
+        class="col-span-full hidden rounded-xl border border-[#ffb98a]/40 bg-[#ffb98a]/10 px-4 py-3 text-sm font-semibold text-[#ffd8ae]"
+      ></p>
+
+      <div class="col-span-full flex flex-col gap-3 min-[480px]:flex-row">
+        <Button type="submit" variant="soft" class="flex-1">
+          {t.contact.submit} <Arrow />
+        </Button>
+        <Button
+          href={wa}
+          variant="inverse"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-wa-button
+        >
+          <Icon name="whatsapp" size={18} />
+          {t.contact.whatsappButton}
+          <span class="sr-only">({t.a11y.newTab})</span>
+        </Button>
+      </div>
+      <p class="col-span-full text-[13px] leading-relaxed text-lavender/80">{t.contact.note}</p>
+
+      <div
+        data-form-success
+        hidden
+        tabindex="-1"
+        class="col-span-full rounded-2xl border border-[#9fd9b7]/40 bg-[#9fd9b7]/10 p-4 text-sm text-ivory focus:outline-none"
+      >
+        <p class="flex items-center gap-2 font-bold text-[#c8f0d8]">
+          <Icon name="check" size={18} />
+          {t.contact.successTitle}
+        </p>
+        <p class="mt-1.5 leading-relaxed text-lavender" data-success-body></p>
+        <label class="sr-only" for="contact-summary">
+          {t.contact.copy}
+        </label>
+        <textarea
+          id="contact-summary"
+          data-summary
+          readonly
+          rows="5"
+          class="mt-3 w-full resize-none rounded-xl border border-white/20 bg-black/20 p-3 text-[13px] leading-relaxed text-ivory focus:border-lavender-bright focus:outline-none"
+        ></textarea>
+        <button
+          type="button"
+          data-copy
+          class="mt-3 inline-flex min-h-11 items-center rounded-full border border-white/35 px-5 text-sm font-bold text-ivory transition-colors hover:bg-white/10"
+        >
+          {t.contact.copy}
+        </button>
+        <span data-copy-status role="status" class="ml-3 text-[13px] text-lavender"></span>
+      </div>
+    </form>
+  </div>
+</section>

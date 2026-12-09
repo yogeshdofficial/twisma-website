@@ -1,0 +1,31 @@
+---
+import { marquee } from "../data";
+import { getDict, getLocale } from "../i18n";
+
+const t = getDict(getLocale(Astro.currentLocale));
+const copies = [false, true];
+---
+
+<div
+  class="marquee overflow-hidden border-y border-aubergine/15 bg-aubergine py-3 text-ivory max-[767px]:py-2.5"
+  role="region"
+  aria-label={t.services.eyebrow}
+>
+  <div class="marquee-track gap-[34px]">
+    {copies.map((hidden) => (
+      <ul
+        class="flex shrink-0 items-center gap-[26px] pr-[26px]"
+        aria-hidden={hidden ? "true" : undefined}
+      >
+        {marquee.map((key) => (
+          <li class="flex items-center gap-[26px] whitespace-nowrap font-display text-[clamp(15px,1.7vw,21px)] italic max-[767px]:text-[17px]">
+            {t.offer[key]}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#c9a4dd" aria-hidden="true">
+              <path d="M12 1c1 6 5 10 11 11-6 1-10 5-11 11-1-6-5-10-11-11 6-1 10-5 11-11Z"></path>
+            </svg>
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</div>

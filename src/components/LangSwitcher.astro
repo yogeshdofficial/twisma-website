@@ -1,0 +1,62 @@
+---
+import { getDict, getLocale, languages, locales, pathFor } from "../i18n";
+import Icon from "./Icon.astro";
+
+interface Props {
+  /** "menu" is the header dropdown; "pills" is the large row used inside the mobile menu. */
+  variant?: "menu" | "pills";
+}
+const { variant = "menu" } = Astro.props as Props;
+const lang = getLocale(Astro.currentLocale);
+const t = getDict(lang);
+---
+
+{variant === "menu" ? (
+  <details data-lang-menu class="group/lang relative">
+    <summary
+      class="flex h-[42px] cursor-pointer list-none items-center gap-1.5 rounded-full border border-aubergine/15 bg-white/70 px-3 text-xs font-bold text-aubergine shadow-[0_2px_8px_rgba(43,16,48,.035)] transition-[background-color,border-color,box-shadow] marker:hidden hover:border-aubergine/30 hover:bg-lavender focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a65bc0] group-open/lang:bg-lavender [&::-webkit-details-marker]:hidden"
+      aria-label={`${t.a11y.changeLanguage}: ${languages[lang].native}`}
+    >
+      <Icon name="globe" size={15} />
+      <span aria-hidden="true">{languages[lang].short}</span>
+      <Icon
+        name="chevron-down"
+        size={14}
+        class="transition-transform group-open/lang:rotate-180 max-[359px]:hidden"
+      />
+    </summary>
+    <ul class="absolute right-0 top-[calc(100%+10px)] z-50 w-48 overflow-hidden rounded-[20px] border border-aubergine/10 bg-white/95 p-1.5 shadow-[0_20px_48px_rgba(43,16,48,.16)] backdrop-blur-xl">
+      {locales.map((code) => (
+        <li>
+          <a
+            href={pathFor(code)}
+            hreflang={code}
+            lang={code}
+            data-lang-link={code}
+            aria-current={code === lang ? "true" : undefined}
+            class="flex min-h-11 items-center justify-between gap-3 rounded-xl px-3.5 text-[15px] font-bold text-aubergine transition-colors hover:bg-lavender-light aria-[current=true]:bg-lavender"
+          >
+            {languages[code].native}
+            {code === lang ? <Icon name="check" size={18} /> : null}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </details>
+) : (
+  <div role="group" aria-label={t.a11y.language} class="flex flex-wrap gap-2">
+    {locales.map((code) => (
+      <a
+        href={pathFor(code)}
+        hreflang={code}
+        lang={code}
+        data-lang-link={code}
+        data-menu-link
+        aria-current={code === lang ? "true" : undefined}
+        class="inline-flex min-h-11 items-center rounded-full border border-white/25 px-5 text-base font-bold text-ivory transition-colors hover:bg-white/10 aria-[current=true]:border-lavender aria-[current=true]:bg-lavender aria-[current=true]:text-aubergine"
+      >
+        {languages[code].native}
+      </a>
+    ))}
+  </div>
+)}

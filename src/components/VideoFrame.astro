@@ -1,0 +1,59 @@
+---
+import type { StoryVideo } from "../types";
+import { fmt, getDict, getLocale } from "../i18n";
+
+interface Props {
+  v?: StoryVideo;
+  title?: string;
+}
+
+const t = getDict(getLocale(Astro.currentLocale));
+const { v, title = "Client story" } = Astro.props as Props;
+const portrait = v?.ratio === "portrait";
+const provider = v?.mediaType ?? (v?.instagramUrl ? "instagram" : v?.src ? "video" : "instagram");
+const url = v?.instagramUrl ?? v?.mediaUrl ?? v?.src ?? "";
+const playable = Boolean(url);
+---
+
+{playable ? (
+  <figure class="w-full min-w-0">
+    <button
+      type="button"
+      data-open-media
+      data-media-provider={provider}
+      data-media-url={url}
+      data-media-title={title}
+      data-media-source={v?.sourceUrl ?? v?.instagramUrl ?? url}
+      class:list={[
+        "group/frame relative grid w-full place-items-center overflow-hidden rounded-[15px] border border-aubergine/10 bg-[radial-gradient(ellipse_at_72%_18%,#b58abf_0%,transparent_34%),linear-gradient(145deg,#4b2554,#2b1030_64%,#1f0b24)] shadow-[0_14px_30px_rgba(43,16,48,.10)]",
+        portrait ? "mx-auto aspect-[9/16] max-h-[min(58svh,460px)] max-w-[245px]" : "aspect-video",
+      ]}
+      aria-label={fmt(t.stories.play, { title })}
+    >
+      {v?.poster ? (
+        <img
+          src={v.poster}
+          alt=""
+          loading="lazy"
+          class="absolute inset-0 h-full w-full object-cover"
+        />
+      ) : null}
+      <span
+        class="absolute inset-0 bg-[#1c0b22]/10 transition-colors group-hover/frame:bg-[#1c0b22]/25"
+        aria-hidden="true"
+      ></span>
+      <span
+        class="relative z-[1] grid h-14 w-14 place-items-center rounded-full border border-white/80 bg-white/90 pl-1 text-lg text-aubergine shadow-xl transition-transform group-hover/frame:scale-110"
+        aria-hidden="true"
+      >
+        ▶
+      </span>
+      <span class="absolute bottom-3 left-3 rounded-full border border-white/30 bg-[#1b1021]/40 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-sm">
+        {portrait ? t.stories.portrait : t.stories.watch}
+      </span>
+    </button>
+    {v?.caption ? (
+      <figcaption class="mt-2 text-xs leading-[1.4] text-aubergine/65">{v.caption}</figcaption>
+    ) : null}
+  </figure>
+) : null}

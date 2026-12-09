@@ -1,0 +1,184 @@
+---
+import { stories } from "../data";
+import { getDict, getLocale } from "../i18n";
+import Arrow from "./Arrow.astro";
+import Button from "./Button.astro";
+import Eyebrow from "./Eyebrow.astro";
+import Icon from "./Icon.astro";
+import LangSwitcher from "./LangSwitcher.astro";
+import { contact } from "../data";
+
+const lang = getLocale(Astro.currentLocale);
+const t = getDict(lang);
+const links: [string, string][] = [
+  [t.nav.about, "#about"],
+  [t.nav.services, "#services"],
+  [t.nav.work, "#work"],
+  ...(stories.length > 0 ? [[t.nav.testimonials, "#stories"] as [string, string]] : []),
+  [t.nav.process, "#process"],
+  [t.nav.faq, "#faq"],
+];
+const wa = `https://wa.me/${contact.whatsapp}`;
+---
+
+<header
+  data-site-header
+  class="sticky top-0 z-40 border-b border-aubergine/10 bg-ivory/95 pt-[env(safe-area-inset-top)] backdrop-blur-[16px]"
+>
+  <a
+    href="#main"
+    class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-10 focus:rounded focus:bg-aubergine focus:px-3 focus:py-2 focus:text-ivory"
+  >
+    {t.a11y.skip}
+  </a>
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 min-[360px]:gap-3 min-[360px]:px-5 py-2.5 md:px-10">
+    <a
+      href="#top"
+      class="inline-flex min-h-11 min-w-0 shrink-0 items-center gap-2.5 text-aubergine"
+      aria-label={t.a11y.home}
+    >
+      <img
+        src="/favicon.png"
+        alt=""
+        width="40"
+        height="40"
+        decoding="async"
+        class="size-10 shrink-0 object-contain"
+      />
+      <span class="font-display text-[26px] font-bold tracking-[-.055em] min-[360px]:text-[28px] sm:text-[30px]">
+        twisma<span class="text-[#a95dc0]">.</span>
+      </span>
+    </a>
+    <div class="flex items-center gap-2 sm:gap-2.5">
+      <div class="relative hidden xl:block" data-desktop-menu>
+        <button
+          type="button"
+          data-desktop-menu-toggle
+          aria-expanded="false"
+          aria-controls="desktop-nav-menu"
+          aria-label={t.a11y.openMenu}
+          data-label-open={t.a11y.openMenu}
+          data-label-close={t.a11y.closeMenu}
+          title={t.a11y.openMenu}
+          class="grid h-[42px] w-[42px] place-items-center rounded-full border border-aubergine/15 bg-white/70 text-aubergine shadow-[0_2px_8px_rgba(43,16,48,.035)] transition-[background-color,border-color,box-shadow] hover:border-aubergine/30 hover:bg-lavender focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a65bc0]"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+        <nav
+          id="desktop-nav-menu"
+          data-desktop-menu-panel
+          aria-label={t.a11y.mainNav}
+          hidden
+          class="absolute right-0 top-[calc(100%+10px)] z-50 w-[min(17rem,calc(100vw-2rem))] origin-top-right rounded-[20px] border border-aubergine/10 bg-white/95 p-2 shadow-[0_20px_48px_rgba(43,16,48,.16)] backdrop-blur-xl"
+        >
+          <p class="px-3 pb-2 pt-2 text-[10px] font-bold uppercase tracking-[.18em] text-aubergine-soft">
+            {t.a11y.exploreTwisma}
+          </p>
+          <ul class="space-y-0.5">
+            {links.map(([label, href]) => (
+              <li>
+                <a
+                  href={href}
+                  data-spy-link
+                  data-desktop-menu-link
+                  class="group flex min-h-11 items-center justify-between gap-3 rounded-xl px-3 text-[13px] font-semibold text-aubergine transition-[background-color,color,transform] hover:translate-x-0.5 hover:bg-lavender-light hover:text-aubergine-mid focus-visible:bg-lavender-light aria-[current=true]:bg-lavender/70"
+                >
+                  <span>{label}</span>
+                  <Icon name="chevron-right" size={15} class="text-aubergine-soft/55 transition-transform group-hover:translate-x-0.5" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+      <LangSwitcher />
+      <Button href="#contact" size="compact" class="max-sm:hidden">
+        {t.cta.letsTalk} <Arrow />
+      </Button>
+      <button
+        class="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-aubergine/10 bg-white/60 transition-colors hover:bg-lavender focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a65bc0] xl:hidden"
+        type="button"
+        data-menu-toggle
+        data-label-open={t.a11y.openMenu}
+        data-label-close={t.a11y.closeMenu}
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label={t.a11y.openMenu}
+      >
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          stroke="#2b1030"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path data-menu-icon d="M4 8h16M4 16h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div
+    data-scroll-progress
+    aria-hidden="true"
+    class="absolute inset-x-0 bottom-[-1px] h-[2px] origin-left bg-gradient-to-r from-[#a45bb8] via-[#e4a7bd] to-[#f1c56f] will-change-transform"
+    style="transform: scaleX(0)"
+  ></div>
+</header>
+
+<!-- Keep the fixed menu outside the blurred sticky header. A backdrop-filter on an
+     ancestor can become the containing block for fixed descendants on mobile Safari. -->
+<nav
+  id="mobile-nav"
+  aria-label={t.a11y.mobileNav}
+  aria-hidden="true"
+  class="fixed inset-x-0 bottom-0 top-[calc(4rem_+_env(safe-area-inset-top))] z-[60] overflow-y-auto overscroll-contain bg-[radial-gradient(ellipse_at_100%_0%,#5c2a69,transparent_45%),linear-gradient(145deg,#211027,#35123e)] px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-6 text-ivory shadow-[0_24px_60px_rgba(22,7,28,.24)] xl:hidden"
+  data-mobile-nav
+  hidden
+  inert
+>
+  <div class="mx-auto flex min-h-full w-full max-w-xl flex-col">
+    <Eyebrow tone="light">{t.a11y.exploreTwisma}</Eyebrow>
+    <div class="mt-2 flex flex-col">
+      {links.map(([label, href], index) => (
+        <a
+          href={href}
+          data-menu-link
+          style={`--d:${index * 45}ms`}
+          class="rise flex min-h-[58px] items-center justify-between gap-4 border-b border-white/15 py-3 font-display text-[clamp(1.65rem,7vw,2.15rem)] leading-tight text-ivory transition-colors hover:text-[#e8c5f1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#f2d78a]"
+        >
+          <span>{label}</span>
+          <Icon name="chevron-right" size={20} class="text-[#d6b7e1]" />
+        </a>
+      ))}
+    </div>
+    <div class="mt-auto space-y-5 pt-8">
+      <LangSwitcher variant="pills" />
+      <p class="max-w-sm text-sm leading-relaxed text-white/75">{t.a11y.mobileMenuPrompt}</p>
+      <div class="flex gap-2.5">
+        <Button href="#contact" variant="soft" class="flex-1" data-menu-link>
+          {t.cta.letsTalk} <Arrow />
+        </Button>
+        <a
+          href={wa}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`WhatsApp (${t.a11y.newTab})`}
+          class="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/35 text-ivory transition-colors hover:bg-white/10"
+        >
+          <Icon name="whatsapp" size={22} />
+        </a>
+        <a
+          href={`tel:${contact.phoneHref}`}
+          aria-label={contact.phoneDisplay}
+          class="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/35 text-ivory transition-colors hover:bg-white/10"
+        >
+          <Icon name="phone" size={22} />
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+import { getDict } from "../i18n";
+
+const t = getDict("en");
+---
+
+<Base withChrome={false} noindex title={t.meta.notFoundTitle}>
+  <section class="mx-auto grid min-h-[100svh] max-w-xl content-center justify-items-start gap-5 px-6 py-16">
+    <a href="/" class="font-display text-3xl font-extrabold tracking-[-.06em] text-aubergine">
+      twisma<span class="text-[#a95dc0]">.</span>
+    </a>
+    <h1 class="font-display text-4xl font-bold leading-tight text-aubergine sm:text-5xl">
+      {t.notFound.title}
+    </h1>
+    <p class="leading-relaxed text-charcoal/80">{t.notFound.body}</p>
+    <Button href="/">{t.notFound.button}</Button>
+  </section>
+</Base>

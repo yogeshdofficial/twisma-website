@@ -1,0 +1,19 @@
+---
+interface Props {
+  tone?: "default" | "light";
+  class?: string;
+  [attribute: string]: unknown;
+}
+const { tone = "default", class: className = "", ...attributes } = Astro.props as Props;
+const tones = {
+  default: "text-aubergine-soft",
+  light: "text-lavender-bright",
+};
+---
+
+<p
+  class={`eyebrow text-[11px] font-bold uppercase tracking-[0.2em] ${tones[tone] || tones.default} ${className}`}
+  {...attributes}
+>
+  <slot />
+</p>

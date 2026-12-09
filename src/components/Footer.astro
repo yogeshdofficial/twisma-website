@@ -1,0 +1,90 @@
+---
+import { contact, stories } from "../data";
+import { fmt, getDict, getLocale } from "../i18n";
+import Icon from "./Icon.astro";
+
+const t = getDict(getLocale(Astro.currentLocale));
+const links: [string, string][] = [
+  [t.nav.about, "#about"],
+  [t.nav.services, "#services"],
+  [t.nav.work, "#work"],
+  ...(stories.length > 0 ? [[t.nav.testimonials, "#stories"] as [string, string]] : []),
+  [t.nav.process, "#process"],
+  [t.nav.faq, "#faq"],
+];
+const social = (["instagram", "youtube", "linkedin"] as const)
+  .map((key) => [key, contact.social[key]] as const)
+  .filter(([, href]) => /^https?:\/\//.test(href));
+---
+
+<footer class="bg-[#fffdfa] text-aubergine">
+  <div class="mx-auto grid max-w-7xl gap-7 px-5 py-9 sm:px-7 md:grid-cols-2 md:px-10 lg:grid-cols-[1.1fr_1fr_1fr_auto] lg:gap-10">
+    <div>
+      <a
+        href="#top"
+        class="inline-flex min-h-11 items-center font-display text-[28px] font-extrabold tracking-[-.06em]"
+        aria-label={t.a11y.home}
+      >
+        twisma<span class="text-[#a95dc0]">.</span>
+      </a>
+      <p class="mt-2 max-w-[340px] text-sm leading-relaxed text-[#675d6b]">{t.footer.tagline}</p>
+    </div>
+    <nav
+      aria-label={t.a11y.footerNav}
+      class="flex flex-wrap content-start gap-x-5 gap-y-1 text-sm font-bold text-[#4f4155]"
+    >
+      {links.map(([label, href]) => (
+        <a class="inline-flex min-h-11 items-center hover:text-[#8a47a3]" href={href}>
+          {label}
+        </a>
+      ))}
+    </nav>
+    <ul
+      class="grid content-start gap-1 text-sm font-bold text-[#4f4155]"
+      aria-label={t.a11y.quickContact}
+    >
+      <li>
+        <a
+          class="inline-flex min-h-11 items-center gap-2.5 hover:text-[#8a47a3]"
+          href={`tel:${contact.phoneHref}`}
+        >
+          <Icon name="phone" size={18} />
+          {contact.phoneDisplay}
+        </a>
+      </li>
+      <li>
+        <a
+          class="inline-flex min-h-11 items-center gap-2.5 break-all hover:text-[#8a47a3]"
+          href={`mailto:${contact.email}`}
+        >
+          <Icon name="mail" size={18} />
+          {contact.email}
+        </a>
+      </li>
+    </ul>
+    {social.length > 0 ? (
+      <ul class="flex gap-2" aria-label={t.a11y.footerSocial}>
+        {social.map(([key, href]) => (
+          <li>
+            <a
+              class="grid h-11 w-11 place-items-center rounded-full border border-aubergine/20 text-aubergine transition hover:bg-aubergine hover:text-white"
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${t.footer.social[key]} (${t.a11y.newTab})`}
+            >
+              <Icon name={key} size={20} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : null}
+  </div>
+  <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-aubergine/10 px-5 py-2 pb-[max(88px,calc(72px+env(safe-area-inset-bottom)))] text-[13px] text-[#675d6b] sm:px-7 md:px-10 md:pb-2">
+    <span>{fmt(t.footer.rights, { year: new Date().getFullYear() })}</span>
+    <span class="hidden sm:inline">{contact.city}</span>
+    <a class="inline-flex min-h-11 items-center font-extrabold text-aubergine" href="#top">
+      {t.a11y.backToTop} ↑
+    </a>
+  </div>
+</footer>

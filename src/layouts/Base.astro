@@ -1,0 +1,133 @@
+---
+import "../styles/global.css";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { contact } from "../data";
+import { getDict, getLocale, locales, pathFor } from "../i18n";
+import frauncesRoman from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url";
+import frauncesItalic from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-italic.woff2?url";
+import dmSans from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url";
+import hiSans from "@fontsource-variable/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-wght-normal.woff2?url";
+import hiSerif from "@fontsource-variable/noto-serif-devanagari/files/noto-serif-devanagari-devanagari-wght-normal.woff2?url";
+import taSans from "@fontsource-variable/noto-sans-tamil/files/noto-sans-tamil-tamil-wght-normal.woff2?url";
+import taSerif from "@fontsource-variable/noto-serif-tamil/files/noto-serif-tamil-tamil-wght-normal.woff2?url";
+import { offerNames } from "../lib/seo";
+
+interface Props {
+  withChrome?: boolean;
+  noindex?: boolean;
+  title?: string;
+}
+const { withChrome = true, noindex = false, title: titleOverride } = Astro.props as Props;
+const lang = getLocale(Astro.currentLocale);
+const t = getDict(lang);
+const title = titleOverride ?? t.meta.title;
+const site = Astro.site;
+const abs = (path: string) => (site ? new URL(path, site).href : undefined);
+const canonical = abs(pathFor(lang));
+const ogImage = site ? new URL("/og-image.jpg", site).href : "/og-image.jpg";
+const fontPreloads = [
+  frauncesRoman,
+  frauncesItalic,
+  dmSans,
+  ...(lang === "hi" ? [hiSerif, hiSans] : lang === "ta" ? [taSerif, taSans] : []),
+];
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Twisma",
+  description: t.meta.description,
+  inLanguage: ["en", "hi", "ta"],
+  email: contact.email,
+  telephone: contact.phoneDisplay,
+  areaServed: "IN",
+  knowsAbout: offerNames,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Chennai",
+    addressRegion: "Tamil Nadu",
+    addressCountry: "IN",
+  },
+  ...(canonical ? { url: canonical } : {}),
+  ...(Object.values(contact.social).some((u) => /^https?:/.test(u))
+    ? { sameAs: Object.values(contact.social).filter((u) => /^https?:/.test(u)) }
+    : {}),
+};
+const strings = {
+  lang,
+  work: { one: t.work.countOne, many: t.work.countMany, position: t.work.position },
+  contact: t.contact,
+  email: contact.email,
+};
+---
+
+<!doctype html>
+<html lang={t.meta.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#2b1030" />
+    {noindex ? <meta name="robots" content="noindex" /> : null}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    {canonical ? <link rel="canonical" href={canonical} /> : null}
+    {site && withChrome
+      ? locales.map((code) => <link rel="alternate" hreflang={code} href={abs(pathFor(code))} />)
+      : null}
+    {site && withChrome ? <link rel="alternate" hreflang="x-default" href={abs("/")} /> : null}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Twisma" />
+    <meta property="og:locale" content={t.meta.ogLocale} />
+    {locales
+      .filter((code) => code !== lang)
+      .map((code) => (
+        <meta property="og:locale:alternate" content={getDict(code).meta.ogLocale} />
+      ))}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={t.meta.ogDescription} />
+    {canonical ? <meta property="og:url" content={canonical} /> : null}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={t.meta.ogDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={t.meta.ogAlt} />
+    {fontPreloads.map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+    ))}
+    {/* Return visitors who picked Hindi or Tamil land on that version of the home page. */}
+    <script is:inline>
+      try {
+        var pref = localStorage.getItem("twisma-lang");
+        if ((pref === "hi" || pref === "ta") && location.pathname === "/") {
+          location.replace("/" + pref + "/" + location.hash);
+        }
+      } catch (e) {}
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    {withChrome ? <Header /> : null}
+    <main id="main">
+      <slot />
+    </main>
+    {withChrome ? <Footer /> : null}
+    {withChrome ? <MobileBar /> : null}
+    {withChrome ? (
+      <script id="ui-strings" type="application/json" set:html={JSON.stringify(strings)} />
+    ) : null}
+    {withChrome ? (
+      <script>
+        import "../scripts/main.ts";
+      </script>
+    ) : null}
+  </body>
+</html>

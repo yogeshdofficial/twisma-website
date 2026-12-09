@@ -1,0 +1,28 @@
+---
+import { getDict, getLocale } from "../i18n";
+import Eyebrow from "./Eyebrow.astro";
+import StudioArtwork from "./StudioArtwork.astro";
+import Stroke from "./Stroke.astro";
+
+const t = getDict(getLocale(Astro.currentLocale));
+---
+
+<section
+  id="about"
+  class="[content-visibility:auto] [contain-intrinsic-size:auto_720px] bg-ivory py-12 sm:py-16 lg:py-[5.5rem]"
+>
+  <div class="mx-auto grid max-w-7xl items-center gap-7 px-5 sm:px-7 md:px-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,.92fr)] lg:gap-[clamp(30px,5vw,75px)]">
+    <div class="relative aspect-[1.25] min-h-[260px] overflow-hidden rounded-[15px] sm:min-h-[320px] sm:rounded-[20px_20px_20px_5px] lg:aspect-[1.3]">
+      <StudioArtwork />
+    </div>
+    <div class="reveal max-w-[590px]">
+      <Eyebrow>{t.about.eyebrow}</Eyebrow>
+      <h2 class="mt-3 font-display text-4xl font-medium italic leading-[1.04] text-aubergine sm:text-5xl">
+        {t.about.title}
+      </h2>
+      <p class="mt-6 text-base leading-relaxed text-charcoal/80 sm:text-lg">{t.about.p1}</p>
+      <p class="mt-4 leading-relaxed text-charcoal/75">{t.about.p2}</p>
+      <Stroke class="mt-5" />
+    </div>
+  </div>
+</section>

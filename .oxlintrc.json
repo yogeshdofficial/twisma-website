@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc"],
+  "jsPlugins": ["eslint-plugin-astro"],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    // "astro/no-set-html-directive": "error"
+  },
+  "env": {
+    "builtin": true,
+    "astro": true
+  }
+}

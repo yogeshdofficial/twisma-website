@@ -1,0 +1,64 @@
+---
+interface Props {
+  as?: "input" | "select" | "textarea";
+  id: string;
+  name: string;
+  label: string;
+  /** Text shown next to the label for optional fields, e.g. "optional". */
+  optionalText?: string;
+  type?: "text" | "email" | "tel";
+  placeholder?: string;
+  autocomplete?: string;
+  inputmode?: "text" | "email" | "tel";
+  required?: boolean;
+  rows?: number;
+  class?: string;
+}
+const {
+  as: element = "input",
+  id,
+  name,
+  label,
+  optionalText,
+  class: className = "",
+  rows,
+  ...attributes
+} = Astro.props as Props;
+const errorId = `${id}-error`;
+const control =
+  "min-h-12 w-full rounded-xl border border-white/30 bg-white/[.05] px-4 py-3.5 text-base text-ivory placeholder:text-lavender/60 transition-colors focus:border-lavender-bright focus:bg-white/[.09] focus:outline-none focus-visible:ring-2 focus-visible:ring-lavender-bright/50 aria-[invalid=true]:border-[#ffb98a] aria-[invalid=true]:bg-[#ffb98a]/[.07]";
+---
+
+<div class={`grid content-start gap-1.5 ${className}`} data-field>
+  <label for={id} class="text-sm font-bold text-lavender">
+    {label}
+    {optionalText ? <span class="ml-1 font-normal text-lavender/70">({optionalText})</span> : null}
+  </label>
+  {element === "textarea" ? (
+    <textarea
+      id={id}
+      name={name}
+      rows={rows}
+      class={`${control} resize-y`}
+      aria-describedby={errorId}
+      {...attributes}
+    ></textarea>
+  ) : element === "select" ? (
+    <select
+      id={id}
+      name={name}
+      class={`${control} [&>option]:text-charcoal`}
+      aria-describedby={errorId}
+      {...attributes}
+    >
+      <slot />
+    </select>
+  ) : (
+    <input id={id} name={name} class={control} aria-describedby={errorId} {...attributes} />
+  )}
+  <p
+    id={errorId}
+    data-error
+    class="hidden text-[13px] font-semibold leading-snug text-[#ffd0a8]"
+  ></p>
+</div>

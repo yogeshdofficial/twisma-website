@@ -1,0 +1,190 @@
+---
+import { Image } from "astro:assets";
+import { clients, work, workFilters } from "../data";
+import { fmt, getDict, getLocale } from "../i18n";
+import Arrow from "./Arrow.astro";
+import Button from "./Button.astro";
+import Eyebrow from "./Eyebrow.astro";
+import ProjectCard from "./ProjectCard.astro";
+
+const lang = getLocale(Astro.currentLocale);
+const t = getDict(lang);
+const showFilters = new Set(work.map((item) => item.kind)).size > 1;
+const countLabel = (n: number) => fmt(n === 1 ? t.work.countOne : t.work.countMany, { n });
+const brandSurfaces = {
+  rose: "border-[#e8cfca]/90 bg-[#fff4f0] hover:bg-[#fff8f5]",
+  cream: "border-[#e9ddc4]/80 bg-[#fff9ec] hover:bg-[#fffdf6]",
+  silver: "border-[#d7dce0]/90 bg-[#eef1f3] hover:bg-[#f5f7f8]",
+  plum: "border-[#4c3154] bg-[#2b1030] hover:bg-[#3a1b43]",
+  charcoal: "border-[#46414b] bg-[#29262d] hover:bg-[#38343d]",
+} as const;
+---
+
+<section
+  id="work"
+  aria-labelledby="work-h"
+  class="overflow-hidden bg-gradient-to-b from-ivory via-[#fbf4f0] to-[#f3eaf5]"
+>
+  <div class="mx-auto max-w-7xl px-5 py-14 sm:px-7 sm:py-16 md:px-10 md:py-20 lg:py-24">
+    <div class="reveal flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end sm:gap-8">
+      <div class="max-w-2xl">
+        <Eyebrow>{t.work.eyebrow}</Eyebrow>
+        <h2
+          id="work-h"
+          class="mt-3 max-w-[13ch] font-display text-4xl font-bold leading-[1.02] tracking-[-.035em] text-aubergine sm:text-5xl lg:text-6xl"
+        >
+          {t.work.title}
+        </h2>
+        <p class="mt-4 max-w-xl text-base leading-relaxed text-charcoal/75 sm:text-lg">
+          {t.work.lead}
+        </p>
+      </div>
+      <div class="flex items-end gap-4 sm:text-right">
+        <p class="max-w-[200px] font-display text-xl italic leading-snug text-[#6d5473]">
+          {t.work.tagline}
+        </p>
+        <span
+          class="hidden whitespace-nowrap rounded-full border border-aubergine/15 bg-white/60 px-3 py-1.5 text-xs font-bold text-aubergine sm:inline-flex"
+          data-work-count
+          role="status"
+        >
+          {countLabel(work.length)}
+        </span>
+      </div>
+    </div>
+
+    {showFilters ? (
+      <div
+        class="-mx-5 mt-7 flex w-[calc(100%_+_2.5rem)] snap-x snap-mandatory gap-2.5 overflow-x-auto px-5 pb-3 [scrollbar-width:thin] sm:mx-0 sm:w-auto sm:px-0"
+        role="group"
+        aria-label={t.work.filterLabel}
+      >
+        {workFilters.map((item, index) => (
+          <button
+            type="button"
+            data-work-filter={item}
+            aria-pressed={index === 0 ? "true" : "false"}
+            class="inline-flex min-h-11 shrink-0 snap-start items-center rounded-full border border-aubergine/20 bg-white/65 px-[17px] py-2 text-xs font-bold text-aubergine transition-colors hover:border-aubergine aria-pressed:border-aubergine aria-pressed:bg-aubergine aria-pressed:text-white"
+          >
+            {t.work.filters[item]}
+          </button>
+        ))}
+      </div>
+    ) : null}
+
+    <!-- A compact two-column grid keeps all four reels visible without horizontal scrolling on phones. -->
+    <ul
+      data-project-grid
+      aria-label={t.work.listLabel}
+      class="relative mt-7 grid grid-cols-2 items-stretch gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4"
+    >
+      {work.map((item, index) => (
+        <ProjectCard item={item} index={index} />
+      ))}
+    </ul>
+
+
+    <div class="reveal mt-12 border-t border-aubergine/15 pt-8">
+      <h3 class="text-center font-sans text-xs font-bold uppercase tracking-[.18em] text-[#6d6371]">
+        {t.work.brands}
+      </h3>
+      <ul class="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        {clients.map((client, index) => {
+          const inner = client.logo ? (
+            <Image
+              src={client.logo}
+              alt={client.name}
+              widths={[120, 240]}
+              sizes="120px"
+              class={`h-auto w-auto object-contain ${client.name === "MVR Photography" ? "max-h-[62px] max-w-[132px]" : "max-h-[54px] max-w-[122px]"}`}
+              loading="lazy"
+            />
+          ) : (
+            <span class="text-center font-display text-sm font-bold leading-tight tracking-[-.01em] text-aubergine">
+              {client.name}
+            </span>
+          );
+          return (
+            <li class="brand-logo-item reveal" style={`--d:${index * 70}ms`}>
+              {client.url ? (
+                <a
+                  href={client.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${client.name} — Instagram (${t.a11y.newTab})`}
+                  class={`brand-logo-tile flex h-[82px] w-[min(43vw,148px)] items-center justify-center rounded-[14px] border px-3.5 shadow-[0_4px_14px_rgba(43,16,48,.045)] transition-[background-color,border-color,transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(43,16,48,.09)] sm:h-[86px] sm:w-[152px] sm:px-4 ${brandSurfaces[client.surface]}`}
+                >
+                  {inner}
+                </a>
+              ) : (
+                <div class={`brand-logo-tile flex h-[82px] w-[min(43vw,148px)] items-center justify-center rounded-[14px] border px-3.5 shadow-[0_4px_14px_rgba(43,16,48,.045)] sm:h-[86px] sm:w-[152px] sm:px-4 ${brandSurfaces[client.surface]}`}>
+                  {inner}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+
+    <div class="reveal mt-10 flex flex-col items-start justify-between gap-5 border-t border-aubergine/15 pt-[22px] sm:flex-row sm:items-center sm:gap-5">
+      <p class="max-w-[550px] font-display text-xl italic text-[#5c5160]">{t.work.ctaLine}</p>
+      <Button href="#contact" variant="outline" class="w-full sm:w-auto">
+        {t.cta.startProject} <Arrow />
+      </Button>
+    </div>
+  </div>
+
+  <dialog
+    data-media-dialog
+    data-open-label={t.stories.dialogOpen}
+    data-unplayable={t.stories.dialogUnplayable}
+    aria-labelledby="media-dialog-title"
+    class="m-auto max-h-[92dvh] w-[min(94vw,920px)] max-w-none overflow-hidden rounded-[20px] border border-white/15 bg-[#211027] p-0 text-white shadow-[0_30px_100px_rgba(16,5,20,.5)] backdrop:bg-[#180b1d]/85 backdrop:backdrop-blur-sm"
+  >
+    <div class="flex items-center justify-between gap-4 border-b border-white/15 px-4 py-3.5 sm:px-5">
+      <div class="min-w-0">
+        <p class="text-[11px] font-bold tracking-[.12em] text-[#d6b7e1]">
+          {t.stories.dialogEyebrow}
+        </p>
+        <h3
+          id="media-dialog-title"
+          data-media-title
+          class="mt-1 truncate font-display text-lg font-semibold text-white sm:text-xl"
+        >
+          {t.stories.dialogTitle}
+        </h3>
+      </div>
+      <button
+        type="button"
+        data-media-close
+        class="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/20 text-xl text-white transition hover:bg-white/10"
+        aria-label={t.stories.dialogClose}
+      >
+        ×
+      </button>
+    </div>
+    <div
+      data-media-stage
+      class="grid min-h-0 max-h-[calc(92dvh_-_132px)] place-items-center overflow-auto bg-[#120b16] p-3 sm:min-h-[420px] sm:p-5"
+    >
+      <p class="max-w-sm text-center text-sm leading-relaxed text-white/65">
+        {t.stories.dialogEmpty}
+      </p>
+    </div>
+    <div class="flex flex-col gap-2 border-t border-white/15 px-4 py-3.5 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+      <p data-media-status data-default={t.stories.dialogFallback} role="status">
+        {t.stories.dialogFallback}
+      </p>
+      <a
+        data-media-external
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-11 shrink-0 items-center gap-2 font-bold text-[#f2d78a] underline decoration-[#f2d78a]/40 underline-offset-4"
+      >
+        {t.stories.dialogOpen} ↗
+      </a>
+    </div>
+  </dialog>
+</section>
