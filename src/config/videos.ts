@@ -12,7 +12,7 @@
  * Keys are the project ids in src/data.ts.
  */
 export const VIDEO_URLS: Record<string, string> = {
-  "cafexo-chennai": "https://res.cloudinary.com/dabyn5afs/video/upload/v1796797788/cafexo_chennai_qym2zj.mp4",
+  "cafexo-chennai": "https://res.cloudinary.com/dabyn5afs/video/upload/v1797999351/cafexo_ycpxqt.mp4",
   "decode-detailing-studio": "https://res.cloudinary.com/dabyn5afs/video/upload/v1796797816/decode_detailing_studio_evptto.mp4",
   "ohmybaby-photography": "https://res.cloudinary.com/dabyn5afs/video/upload/v1796797816/ohmybaby_photography_lilvnx.mp4",
   "padhmavathy-cafe": "https://res.cloudinary.com/dabyn5afs/video/upload/v1796797816/padhmavathy_cafe_vzm1qk.mp4",
